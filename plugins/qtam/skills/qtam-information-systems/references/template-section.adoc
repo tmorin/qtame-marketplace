@@ -1,0 +1,161 @@
+// Excerpt (Conventions and one section) of "Architecture Work Template", revision 0.4 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== Conventions
+
+TIP: Identifiers. Give each concern, gap, work package, group, and phase a short identifier, and keep it once given, even when the item is renamed or moved. The tables refer to each other with these identifiers: a gap points to the concerns it answers, or to the business gap it follows from, a work package to its gaps, a group to its work packages, a phase to its work packages or groups. Suggested prefixes: `C-1` for a concern, `BA-1`, `IS-1`, `TA-1` for a gap of the Business, Information Systems, or Technology Architecture, `WP-1` for a work package, `GR-1` for a group, `PH-1` for a phase. Never reuse the identifier of a deleted item. Example of a chain: concern C-2 is answered by gap IS-1, gap IS-1 is filled by work package WP-3, and WP-3 is delivered by phase PH-1. Read backwards, every phase leads to at least one concern; read forwards, every concern leads to a phase or to a note that says why it is not addressed.
+
+TIP: Provenance. Cite the source of each element: a stakeholder (who, and when), a document, or the practitioner. In a table, write it in the Notes column; when a cell holds several elements, write the source after each one, in brackets. In a diagram, list the sources under the diagram. For the vocabulary, the Source column of the Definitions table plays this role. An element proposed by an AI assistant and not checked yet carries the plain-text marker `AI, unverified`, distinct from the `+#...#+` highlights of the template placeholders. Once the element is checked, replace the marker with the source that confirms it. An element still marked `AI, unverified` never reaches a deliverable presented to stakeholders.
+
+TIP: AI assistance. An AI assistant is optional. The rules are in the AI Assistance section of the Quick Technical Architecture Method: the assistant proposes, the practitioner verifies, the stakeholder decides. The AI TIP boxes of this template apply them section by section. Before giving interview notes, documents, or code to an assistant, classify them, use only a service the organization has approved, and anonymize when needed.
+
+== 🧩 Information Systems Architecture
+
+TIP: This is where the artefacts of the third action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can rebuild the application/data matrix, spot gaps, generate alternatives, and challenge a design: ask it what is missing or what contradicts a constraint, not to validate the design. A gap it spots enters the gap analysis only once confirmed. Weighing the criteria and choosing the alternative stay human.
+
+TIP: Alternative architectures can pop up during the Information Systems Architecture analysis. Drawing a target diagram for each can be time-consuming, so it is recommended to, as much as possible, represent the target alternatives within the same diagram. This way, the Baseline and Target Architectures can be compared side by side, highlighting the differences and gaps.
+
+=== Application Structure Viewpoint
+
+TIP: Draw the map of the software: the applications and components, the data each one keeps, and how they are split. Highlight what the target adds, changes, or retires.
+
+==== Baseline Application Structure Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Application Structure Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== C4 Model diagrams #optional#
+
+TIP: The C4 model diagrams provide a hierarchical view of the architecture, from the context diagram to the component diagram. They help to visualize the architecture and its components, their relationships, and interactions.
+
+TIP: The C4 model diagrams are optional, but they can be useful to provide a more detailed view of the architecture. They can be used to complement the application structure viewpoint and provide a more comprehensive view of the architecture. They can also just replace the Application Structure Viewpoint.
+
+TIP: The Container Diagram may be too confusing in the Information Systems Architecture section because of its technological nature. It is recommended to use it in the Technology Architecture section instead, where it is more appropriate.
+
+TIP: Drawing a C4 model diagram for the Baseline and another for the Target Architecture can be time-consuming. Therefore, it is recommended to, as much as possible, represent the Baseline and Target Architectures in the same diagram.
+
+TIP: The purpose of the modeling is to identify and highlight gaps, so model the strict minimum.
+
+==== Solution context diagram
+
+TIP: The solution diagram is not defined in the C4 model. Usually, architecture work is about a system or a set of systems within an ecosystem that has defined boundaries. Most of the time, the boundary is the limit of a so-called "solution." Therefore, the diagram starts with the solution and shows persons and systems or other solutions consuming its services, as well as systems or other solutions serving it. This way, in one view, we can see who depends on the solution and who the solution depends on. Then, when we zoom into the Solution box, we find the Container Diagram, which describes the systems composing the solution.
+
+#include the solution context diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+==== System context diagram
+
+TIP: The system context diagram is the first diagram of the C4 model. It provides a high-level overview of the system and its interactions with external entities, such as users and systems. It helps to understand the context in which the system operates and its relationships with external entities.
+
+#include the system context diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Information Structure Viewpoint
+
+TIP: Show the key data objects the business or the applications rely on, and how they relate to each other. It helps check that the applications share the same understanding of the key data, and it is a natural refinement of the Information Map of the Business Architecture.
+
+==== Baseline Information Structure Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Information Structure Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Application/Data Matrix #optional#
+
+TIP: Put the applications in the rows and the data entities in the columns, then write in each cell how the application uses the entity, e.g., read or write. Look for entities written by several applications, data held twice, and entities no application handles: each one is a candidate gap.
+
+.Information Systems Architecture: Application/Data Matrix
+[%header,cols="a,a,a"]
+|===
+|Data → +
+Applications ↓
+|#Data#A#
+|#Data#B#
+
+|#App#A#
+|read
+|
+
+|#App#B#
+|
+|write
+
+|#App#C#
+|read
+|write
+|===
+
+=== Gap Analysis
+
+TIP: The gap analysis identifies the differences between the current state and the desired future state of the architecture. It helps to identify the areas that need to be addressed in order to achieve the objectives of the architecture work.
+
+TIP: Each gap has an identifier, e.g., IS-1. The Concern or Business Gap column lists the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1.
+
+.Information Systems Architecture: Gap Analysis
+|===
+|Alternative |ID |Gap |Description |Concern or Business Gap |Notes
+
+|#the name of the alternative architecture, if any#
+|#the identifier of the gap, e.g., IS-1#
+|#the name of the gap#
+|#a brief description of the gap, baseline vs target#
+|#the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1#
+|#the source of the element, and any other note#
+|===
+
+=== Alternatives
+
+TIP: When several target architectures are possible, compare them against the same criteria and record the one that is retained. Each alternative keeps the name used in the Alternative column of the gap analysis. If there is a single candidate, state it in the retained alternative table and leave the benchmark empty.
+
+TIP: The criteria come from the requirements and principles of the Architecture Vision. The stakeholders weigh the criteria; the practitioner scores the alternatives with them.
+
+.Information Systems Architecture: Criteria and Benchmark
+[%header,cols="3,2,2,2,2"]
+|===
+|Criterion
+|Weight
+|#alternative A#
+|#alternative B#
+|Notes
+
+|#the name of the criterion and the requirement or principle it comes from#
+|#the weight of the criterion, set by the stakeholders#
+|#how alternative A meets the criterion#
+|#how alternative B meets the criterion#
+|#additional notes or comments if needed#
+|===
+
+.Information Systems Architecture: Retained Alternative
+[%header,cols="2,3,2,2,2"]
+|===
+|Retained Alternative
+|Rationale
+|Validated By
+|Date
+|Notes
+
+|#the name of the retained alternative#
+|#why it is retained: the result of the benchmark, or why there is a single candidate#
+|#the name and role of the stakeholder who validated the choice#
+|#the date of the validation#
+|#additional notes or comments if needed#
+|===

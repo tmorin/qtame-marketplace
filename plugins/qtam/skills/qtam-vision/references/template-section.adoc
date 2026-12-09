@@ -1,0 +1,181 @@
+// Excerpt (Conventions and one section) of "Architecture Work Template", revision 0.4 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== Conventions
+
+TIP: Identifiers. Give each concern, gap, work package, group, and phase a short identifier, and keep it once given, even when the item is renamed or moved. The tables refer to each other with these identifiers: a gap points to the concerns it answers, or to the business gap it follows from, a work package to its gaps, a group to its work packages, a phase to its work packages or groups. Suggested prefixes: `C-1` for a concern, `BA-1`, `IS-1`, `TA-1` for a gap of the Business, Information Systems, or Technology Architecture, `WP-1` for a work package, `GR-1` for a group, `PH-1` for a phase. Never reuse the identifier of a deleted item. Example of a chain: concern C-2 is answered by gap IS-1, gap IS-1 is filled by work package WP-3, and WP-3 is delivered by phase PH-1. Read backwards, every phase leads to at least one concern; read forwards, every concern leads to a phase or to a note that says why it is not addressed.
+
+TIP: Provenance. Cite the source of each element: a stakeholder (who, and when), a document, or the practitioner. In a table, write it in the Notes column; when a cell holds several elements, write the source after each one, in brackets. In a diagram, list the sources under the diagram. For the vocabulary, the Source column of the Definitions table plays this role. An element proposed by an AI assistant and not checked yet carries the plain-text marker `AI, unverified`, distinct from the `+#...#+` highlights of the template placeholders. Once the element is checked, replace the marker with the source that confirms it. An element still marked `AI, unverified` never reaches a deliverable presented to stakeholders.
+
+TIP: AI assistance. An AI assistant is optional. The rules are in the AI Assistance section of the Quick Technical Architecture Method: the assistant proposes, the practitioner verifies, the stakeholder decides. The AI TIP boxes of this template apply them section by section. Before giving interview notes, documents, or code to an assistant, classify them, use only a service the organization has approved, and anonymize when needed.
+
+== 🎯 Architecture Vision
+
+TIP: This is where the artefacts of the first action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can prepare interview questions, summarize the interview notes, sort them into stakeholders, concerns, drivers, goals, requirements, and principles, and draft a first objective. Check that each element cites its source and that no condition was lost in the summary. Defining the scope and negotiating the objective stay human, and the assistant never ticks a self-assessment box.
+
+=== Stakeholders
+
+TIP: The stakeholder map helps identify the stakeholders involved in the architecture work. It should include their drivers, concerns, and any other relevant information that will help to model the Motivation View.
+
+TIP: Concerns are what the stakeholders care about in the architecture work. Give each concern its own line in the Concerns table, with an identifier, e.g., C-1, so that the gaps can point back to it.
+
+TIP: Drivers are what pushes the stakeholders to ask for a change: a business, technical, or regulatory pressure. A concern is what a stakeholder cares about in this work; a driver is the reason behind it.
+
+TIP: Goals are the objectives that the stakeholders want to achieve through the architecture work. They shall be related to the drivers. If a goal exists without a driver, either the driver is missing or the goal may not be relevant.
+
+TIP: Outcomes are the results that the stakeholders expect from the fulfilment of the goals. They are the benefits that the stakeholders will gain from the architecture work. It is highly related to the concept of "value" in the business architecture.
+
+TIP: Requirements are the constraints that the stakeholders impose on the architecture work. They can be functional or non-functional requirements.
+
+TIP: Principles are the guidelines that the stakeholders want to follow in the architecture work. They can be related to the design, implementation, or any other aspect of the architecture work. They are often derived from the requirements and help to ensure that the architecture work is aligned with the stakeholders' needs and expectations.
+
+TIP: The Stakeholder Map has one line per stakeholder; the Concerns table has one line per concern and names the stakeholder who raised it.
+
+.Architecture Vision: Stakeholder Map
+|===
+|Stakeholder |Drivers |Goals |Outcomes |Notes
+
+|#the name and role of the stakeholder#
+|#the drivers of the stakeholder#
+|#the goals of the stakeholder#
+|#the outcomes expected by the stakeholder#
+|#the source of each element: who said it, and when, or which document#
+|===
+
+.Architecture Vision: Concerns
+|===
+|ID |Concern |Stakeholder |Requirements |Principles |Notes
+
+|#the identifier of the concern, e.g., C-1#
+|#what the stakeholder cares about#
+|#the stakeholder who raised the concern#
+|#the requirements imposed by the stakeholder about this concern#
+|#the principles the stakeholder wants followed about this concern#
+|#the source of each element: who said it, and when, or which document#
+|===
+
+=== Motivation View
+
+TIP: The motivation view provides the context for the architecture work. It should include the business drivers, constraints, and any other relevant information that helps stakeholders understand the need for and challenges of the architecture work.
+
+TIP: The output of the stakeholder map can help define the motivation view. However, some concepts like requirements and principles may not be directly related to the stakeholders. They can be derived from business drivers, goals, and outcomes, or defined by the practitioner to ensure that the architecture work is aligned with stakeholders' needs and expectations.
+
+#include the diagram here#
+
+=== Strategy Viewpoint #optional#
+
+TIP: Draw this view only when the change touches the direction of the business. Show the course of action chosen, the capabilities and resources it needs, and the outcomes the stakeholders expect from it.
+
+#include the diagram here#
+
+=== Solution Concept diagram #optional#
+
+TIP: Draw one simple picture of the solution you are proposing: its main parts and how they connect. Keep only what a stakeholder needs to grasp the intended outcome at a glance.
+
+#include the diagram here#
+
+=== Scope of the Architecture Work
+
+TIP: The scope defines the boundaries of the architecture work. It is about breadth, depth, time period, architecture domain.
+
+TIP: Breadth defines what part of the enterprise is addressed by the
+architecture work. It can be related to business areas, teams, or regions.
+
+TIP: Depth defines how detailed the architecture work will be. It can be related to the level of abstraction, the level of detail, or the level of granularity.
+
+TIP: Time period defines the time frame of the architecture work. It can be related to the current state, the target state, or any other relevant time frame.
+
+TIP: Architecture domains define the layers of the architecture work: business, information systems (data and applications), and technology.
+
+.Architecture Vision: Scope of the Architecture Work
+|===
+|Aspect |Description |Content |Self-Assessment
+
+|Breadth
+|The breadth defines what part of the enterprise is addressed by the architecture work.
+|#describe the breadth of the architecture work, e.g., business area, team, region#
+|[ ] Yes the breadth is defined!
+
+|Depth
+|The depth defines how detailed the architecture work will be.
+|#describe the depth of the architecture work, e.g., strategic, tactical, operational#
+|[ ] Yes the depth is defined!
+
+|Time Period
+|The time period defines the time frame of the architecture work.
+|#describe the time period of the architecture work, e.g., interim target state, long term#
+|[ ] Yes the time period is defined!
+
+|Architecture Domains
+|The architecture domains define the layers of the architecture work.
+|#describe the architecture domains of the architecture work, e.g., business, information systems, technology#
+|[ ] Yes the architecture domains are defined!
+|===
+
+=== Objective of the Architecture Work
+
+TIP: The objective states what the architecture work must achieve. It should be clear, concise, and aligned with the stakeholders' needs and expectations.
+
+.Architecture Vision: SMART Criteria Assessment
+|===
+|Criteria |Description | Content |Self-Assessment
+
+|Specific
+|The objective should be clear and unambiguous, detailing exactly what is to be accomplished.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Specific!
+
+|Measurable
+|There should be criteria for measuring progress and success. It answers the question: How will you know when it’s done?
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Measurable!
+
+|Achievable
+|The objective should be realistic, considering available resources and constraints.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Achievable!
+
+|Relevant
+|The objective should align with stakeholder expectations and practitioner(s) skills.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Relevant!
+
+|Time-bound
+|The objective should have a defined timeline or deadline to create urgency and focus.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Time-bound!
+|===
+
+TIP: Assess the objective against the architecture scope and stakeholder map. Use the table below to ensure relevance. Objectives not covered by the current scope should be revised or trigger a reassessment of the scope.
+
+.Architecture Vision: Relevancy Assessment Criteria
+|===
+|Scope Aspect |Assessment Question |Guidance | Self-Assessment
+
+|Breadth
+|Does the objective directly address the part(s) of the enterprise defined in the scope?
+|Objectives should not target areas outside the defined business area, domain, or team unless scope is redefined.
+|[ ] Yes the objective is relevant to the breadth of the scope!
+
+|Depth
+|Is the objective achievable at the level of detail described (strategic, tactical, operational)?
+|Avoid objectives that imply too detailed or too high-level work beyond what was scoped.
+|[ ] Yes the objective is relevant to the depth of the scope!
+
+|Time Period
+|Is the objective realistic within the time period defined (e.g., interim target state vs. long term)?
+|Long-term objectives should be broken down if the scope is short-term.
+|[ ] Yes the objective is relevant to the time period of the scope!
+
+|Architecture Domains
+|Does the objective correspond to one or more of the architecture domains defined (e.g., tech only)?
+|If only Information Systems and Technology are in scope, avoid objectives about the Business Architecture.
+|[ ] Yes the objective is relevant to the architecture domains of the scope!
+
+|===
+
+#include the full objective here#

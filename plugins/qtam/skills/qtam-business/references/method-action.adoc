@@ -1,0 +1,116 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 🏢 Design the Business Architecture
+
+*What are we doing?*
+
+We’re creating a small set of views that describe the business landscape. This could include the current state (also called the Baseline), the future state (also called the Target), or both. We use these views to understand what needs to change and how that change affects the business.
+
+*Who participates in it?*
+
+Mostly the practitioner, but we involve stakeholders when we need to assess alternatives or validate the business impacts. Their insight is crucial to avoid blind spots.
+
+*Why are we doing it?*
+
+Because architecture changes don’t happen in a vacuum. They impact how value is delivered, who is responsible for what, and how the business operates.
+
+By understanding the business side, we make sure our technical decisions stay relevant and useful.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture the business concepts and the underlying wording: Information Map (TOGAF) or similar approach.
+. Optionally, design a view to capture the organization structure: Organization Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view to capture interactions, behaviors, and business rules about digital products and services: Product Viewpoint (ArchiMate) or similar approach.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Consolidate the business vocabulary from the available documents.
+* Spot synonyms and terms used with different meanings.
+* Propose gaps between the baseline and the target.
+
+*Stays human*
+
+* Settle the vocabulary: it belongs to the business.
+
+*Checkpoint*
+
+* A business stakeholder validates the vocabulary; the validation is a line of the Change Log.
+* Each term keeps its source, in the Definitions table of the Architecture Work Template.
+* A gap proposed by the assistant enters the analysis only once confirmed.
+
+==== Information Map (TOGAF)
+
+This map lists the words the business uses for what it handles and shows how they connect. It gives everyone a common vocabulary before any application or data store is discussed.
+
+Reference: TOGAF® Standard — Architecture Content, Information Map.
+
+The information mapping technique is well described in the TOGAF series guide: Information Mapping.
+
+==== Organization Viewpoint (ArchiMate)
+
+This viewpoint shows the teams and units involved and how they fit together. Use it to see who holds which responsibility and where a change of organization is needed.
+
+Reference: ArchiMate® 3.2 Specification, Organization Viewpoint.
+
+==== Product Viewpoint (ArchiMate)
+
+This viewpoint shows what is offered to customers and which services, agreements, and channels it is built from. Use it to see which existing services the offer reuses and which ones still have to be built.
+
+Reference: ArchiMate® 3.2 Specification, Product Viewpoint.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===

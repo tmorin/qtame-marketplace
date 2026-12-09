@@ -1,0 +1,103 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 📦 Consolidate the Work Packages
+
+*What are we doing?*
+
+We’re consolidating all the gaps we identified in the previous actions, and we define the work packages that fill them.
+
+A work package is a piece of work that fills one or more gaps.
+
+We create views, especially a table, that show what needs to be done, and how those tasks relate to one another.
+
+*Who participates in it?*
+
+Mainly us, the practitioners. But we should definitely bring in stakeholders for feedback—especially when it comes to refining work effort estimates and checking dependencies.
+
+*Why are we doing it?*
+
+Because, at the end of the day, stakeholders don’t care about diagrams—they care about timing. About scope. About delivery.
+
+Work packages are the unit of measurement for architectural impact. They let us turn analysis into action.
+
+Also, when we model these work packages, we often uncover hidden dependencies or risks. That makes this step essential for risk mitigation, too.
+
+*How do we do it?*
+
+. List all the gaps identified in the previous actions.
+. Define the work packages: each work package fills one or more gaps and keeps the link to them.
+. Optionally, group the work packages: first by impacted component, later by nature of the work. A small piece of work needs no groups.
+. Refine the work packages.
+.. Identify the actions which are expected to fill the gaps.
+.. Identify the dependencies between work packages.
+.. Estimate the work effort for each work package.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Consolidate the gaps of the previous actions.
+* Propose how to split the gaps into work packages, and how to group the work packages.
+* Detect dependencies between work packages.
+
+*Stays human*
+
+* Commit to the effort: the assistant never fills it.
+* Assign the responsibilities.
+
+*Checkpoint*
+
+* Each work package keeps the link to its gaps.
+* The people who will do the work review the estimates; the review is a line of the Change Log.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===

@@ -1,0 +1,108 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 🧭 Design the Course of Action
+
+*What are we doing?*
+
+We’re creating views that explain how to get from where we are, to where we want to be—the Course of Action.
+
+It’s a rationalized plan. It connects the work packages we identified earlier into a coherent path toward the target state.
+
+This plan includes estimates, dependencies, and ideally, risks and possible mitigations.
+
+*Who participates in it?*
+
+Mainly us, again, the practitioners. But we need stakeholders for feedback, validation, and sometimes approval.
+
+*Why are we doing it?*
+
+Because stakeholders need to plan.
+
+They need to assess impact.
+
+And they need to understand the deliverables, timeline, and potential risks of the architecture work.
+
+*How do we do it?*
+
+. Identify the phases: a phase delivers one or more work packages, or groups of work packages.
+. Sort the work packages by priority and dependencies. A phase depends on another when one of its work packages depends on a work package of the other.
+. Design views to show the execution of the Course of Action over time: Implementation and Migration Viewpoint (ArchiMate) or similar approaches.
+. Optionally, perform a risk assessment to identify potential risks and mitigations, and name an owner for each risk.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Propose phases.
+* Check that the order of the phases respects the dependencies between work packages.
+* List risks.
+
+*Stays human*
+
+* Prioritize.
+* Rate a risk: the assistant never fills its likelihood or its impact.
+* Accept a risk.
+* Approve the plan.
+
+*Checkpoint*
+
+* Each risk has a named owner.
+* The stakeholder accountable for the plan approves it; the approval is a line of the Change Log.
+
+==== Implementation and Migration Viewpoint (ArchiMate)
+
+This viewpoint ties each planned project to the architecture elements it delivers and to the intermediate states it reaches. Use it to check that every goal is covered by some project and that the order of the projects respects the dependencies between them.
+
+Reference: ArchiMate® 3.2 Specification, Implementation and Migration Viewpoint.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===

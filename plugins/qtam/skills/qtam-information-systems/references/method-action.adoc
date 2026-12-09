@@ -1,0 +1,126 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 🧩 Design the Information Systems Architecture
+
+*What are we doing?*
+
+We’re designing a small set of views to describe the Information Systems Architecture—that means we capture how systems interact and how data flows. This includes the baseline situation, the target scenario, or both.
+
+*Who participates in it?*
+
+This is mainly done by us, the practitioners.
+
+But we should involve stakeholders, especially when evaluating alternatives. Their feedback ensures our assumptions are grounded and our designs are aligned with expectations.
+
+*Why are we doing it?*
+
+We do this for two reasons:
+
+* To understand the impact on the information systems.
+* To confirm that changes in other architecture domains—like business or technology—are actually relevant to the stakeholders.
+
+This is not just about documenting apps and data. It’s about making sure the systems architecture supports the change we’re trying to achieve.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture structure and relationships between applications: Application Structure Viewpoint (ArchiMate), C4 Model diagrams, or similar approaches.
+. Design a view to capture the data structures and their relationships: Information Structure Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view to capture the relationships between applications and data: Application/Data Matrix (TOGAF) or similar approach.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+. Manage possible alternatives by documenting their differences, establishing criteria, and conducting a benchmark. Record the retained alternative and the stakeholder who validated it.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Rebuild the application/data matrix from the available documents.
+* Spot gaps, such as missing or duplicated data.
+* Generate alternatives.
+* Challenge a design: ask what is missing or what contradicts a constraint.
+
+*Stays human*
+
+* Weigh the criteria.
+* Choose the alternative.
+
+*Checkpoint*
+
+* A gap spotted by the assistant enters the analysis only once confirmed.
+
+==== Application Structure Viewpoint (ArchiMate)
+
+This viewpoint is the map of the software: which applications and components exist, which data each one keeps, and how they are split. Use it to mark what the work adds, changes, or retires.
+
+Reference: ArchiMate® 3.2 Specification, Application Structure Viewpoint.
+
+==== C4 Model diagrams
+
+The C4 model is a framework for visualizing the architecture of software systems. It provides a way to describe the system at different levels of detail, from high-level context diagrams to detailed component diagrams.
+
+More information can be found on the C4 Model website: link:https://c4model.com[https://c4model.com].
+
+==== Information Structure Viewpoint (ArchiMate)
+
+This viewpoint shows the data the organization manages: the information it holds and how those pieces relate to each other. It helps agree on a shared structure of the data before designing the applications that use it.
+
+Reference: ArchiMate® 3.2 Specification, Information Structure Viewpoint.
+
+==== Application/Data Matrix (TOGAF)
+
+This matrix puts the applications on one axis and the data entities on the other, and each cell says how the application uses the entity, e.g., read or write. Read it to find candidate gaps: an entity that no application handles, several applications that change the same entity, or the same data kept in two places.
+
+Reference: TOGAF® Standard — Architecture Content, Application/Data Matrix.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===

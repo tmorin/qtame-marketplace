@@ -1,0 +1,550 @@
+= Quick Technical Architecture Method - QTAM
+:description: A light, step-by-step approach to technical architecture analysis and design.
+:author: Thibault Morin
+:toc:
+:revdate: 2026-12-09
+:revnumber: 0.3
+:pdf-theme: ../render/emoji-theme.yml
+:pdf-fontsdir: ../render/fonts/
+
+== 📅 Change Log
+
+|===
+|When? |Who? |What?
+
+|2026-12-09
+|Thibault Morin
+|Revision 0.3. Add the AI Assistance section and an AI assistance subsection to each action. Replace the quotes of the TOGAF Standard and of the ArchiMate Specification with the author's own descriptions, each followed by a reference, and fix the description of the Information Structure Viewpoint. Record the retained alternative with the stakeholder who validated it, name an owner for each risk, and state that dependencies are identified between work packages. Make the groups of work packages optional, link each gap to the stakeholder concern it answers, make the Physical Viewpoint optional, and fix the wording to match the Architecture Work Template. Record each checkpoint as a line of the Change Log of the template, keep the source of each term in its Definitions table, and describe the method as light and step by step.
+
+|2025-08-17
+|Thibault Morin
+|Improve the Action 1 content to align with the Architecture Work Template.
+
+|2025-07-12
+|Thibault Morin
+|Fix the wording of Course of Action.
+
+|2025-06-23
+|Thibault Morin
+|Initial version of the Quick Technical Architecture Method (QTAM).
+|===
+
+== 📖 Introduction to the Method
+
+The Quick Technical Architecture Method (QTAM) is a light, step-by-step approach to technical architecture. It leads practitioners from the vision of the change to the plan that delivers it, and lets them keep only the views the change needs.
+
+The method is based on the TOGAF Standard and, as an option we recommend, on the ArchiMate modeling language. It provides a set of actions that can be performed to analyze and design technical architectures.
+
+The method is tailored for practitioners who have an entry-level understanding of the Business Architecture domain and a good understanding of the Information Systems and Technology Architecture domains. That is, professionals with a strong technical background, such as software engineers, system architects, or IT consultants, who need to analyze and design technical architectures.
+
+The method doesn't require any specific tool or software. It can be performed using any text editor, diagramming tool, or modeling software.
+
+An AI assistant is optional as well. When one is used, the <<ai-assistance>> section sets the rules.
+
+The actions are:
+
+. 🎯 Design the Architecture Vision
+. 🏢 Design the Business Architecture
+. 🧩 Design the Information Systems Architecture
+. 🔌 Design the Technology Architecture
+. 📦 Consolidate the Work Packages
+. 🧭 Design the Course of Action
+
+The practitioner shall start with the first action and then proceed to the next one. The actions are designed to be performed in a sequential manner. However, due to the iterative nature of architecture work, the practitioner may need to revisit previous actions as new information becomes available or as the architecture evolves.
+
+The main deliverables of the method are a set of views that inform stakeholders about the work to be done and a Course of Action that outlines how to achieve the desired architecture.
+
+To provide the main deliverables, the practitioner must design intermediate views. Despite their significance to the architecture work, these views are not considered deliverables. They simply serve as the rationale leading up to the main deliverables.
+
+== 🛠️ Actions
+
+=== 🎯 Design the Architecture Vision
+
+*What are we doing?*
+
+We ensure that the expected outcome of the architecture work is clearly understood. This means everyone involved knows what success looks like before the work begins.
+
+We also confirm that the scope of work required for the analysis is approved. Without this agreement, we risk wasting time on unclear or misaligned expectations.
+
+*Who participates in it?*
+
+We, as practitioners, work together with the stakeholders involved in the architecture process. The action is mainly performed by the architecture practitioner.
+
+Stakeholders are important to confirm a shared understanding of the scope and objectives. Moreover, their involvement ensures that the work stays relevant and grounded.
+
+*Why are we doing it?*
+
+We do this to gather upfront as much information as possible about the context of the architecture work.
+
+When we have this clarity from the start, it helps us reduce misunderstandings, align with stakeholder expectations, and define boundaries that are both realistic and achievable.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture the context of the architecture work: Motivation Viewpoint (ArchiMate) or similar approach.
+Explicitly identify and document:
+- Stakeholders and their concerns
+- Drivers (business, technical, regulatory)
+- Goals and expected outcomes
+- Requirements (functional and non-functional)
+- Principles (guidelines shaping the design)
+. Optionally, design a view to highlight the outcomes of the architecture work: Strategy Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view that describes what will exist once the architecture is implemented: Solution Concept diagram (TOGAF) or similar approach.
+. Define the scope of the architecture work across the four dimensions used by the TOGAF Standard:
+- Breadth: what part of the enterprise is addressed (e.g., business unit, process, region, or team).
+- Depth: the level of detail expected (strategic, tactical, operational).
+- Time Period: the time horizon (baseline, interim target, long-term).
+- Domains: the architecture layers in scope (business, information systems, technology).
+. Document the main objective of the architecture work (SMART).
+Validate the objective against both the defined scope and the stakeholder map to ensure it is realistic, feasible, and aligned.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Summarize interview notes and sort them into stakeholders, concerns, drivers, goals, requirements, and principles.
+* Prepare interview questions.
+* Draft a first SMART objective, to be reviewed with the stakeholders.
+
+*Stays human*
+
+* Define the scope.
+* Negotiate the objective and the scope with the stakeholders.
+
+*Checkpoint*
+
+* Every element of the motivation view cites its source: who said it, and when, the document it comes from, or the practitioner.
+* The stakeholders approve the scope and the objective; the approval is a line of the Change Log of the Architecture Work Template.
+* The summary was reread against the raw notes: no condition was lost, such as the legal obligation behind a requirement.
+
+==== Motivation Viewpoint (ArchiMate)
+
+This viewpoint puts on one page who has a stake in the work, what drives them, and what they expect from it. It gives the rest of the work a reason, so that every later choice can be traced back to a stakeholder.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Motivation-Viewpoint[Motivation Viewpoint].
+
+The motivation viewpoint is used to capture the context of the architecture work. It helps to:
+
+. Identify the stakeholders and their concerns.
+. Identify the internal and external drivers, such as requirements, constraints, and principles, associated with their concerns.
+. Identify the goals and outcomes from the stakeholders' point of view.
+
+==== Strategy Viewpoint (ArchiMate)
+
+This viewpoint links the direction taken by the enterprise to the capabilities and resources it relies on and to the outcomes it expects. Use it when the change touches what the business intends to become, not only how it runs today.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Strategy-Viewpoint[Strategy Viewpoint].
+
+==== Solution Concept diagram (TOGAF)
+
+This diagram is a first rough drawing of the answer, made before any detailed modeling. It gives the stakeholders a shared picture of where the work is heading and points to the areas that deserve a closer look.
+
+Reference: TOGAF® Standard — Architecture Content, link:https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_02_03[Solution Concept Diagram].
+
+==== Objective of the architecture work
+
+The objective of the architecture work should be SMART:
+
+* S – Specific: The objective should be clear and unambiguous, detailing exactly what is to be accomplished.
+* M – Measurable: There should be criteria for measuring progress and success. It answers the question: _How will you know when it’s done?_
+* A – Achievable: The objective should be realistic, considering available resources and constraints.
+* R – Relevant: The objective should align with stakeholder expectations and practitioner(s) skills.
+* T – Time-bound: The objective should have a defined timeline or deadline to create urgency and focus.
+
+=== 🏢 Design the Business Architecture
+
+*What are we doing?*
+
+We’re creating a small set of views that describe the business landscape. This could include the current state (also called the Baseline), the future state (also called the Target), or both. We use these views to understand what needs to change and how that change affects the business.
+
+*Who participates in it?*
+
+Mostly the practitioner, but we involve stakeholders when we need to assess alternatives or validate the business impacts. Their insight is crucial to avoid blind spots.
+
+*Why are we doing it?*
+
+Because architecture changes don’t happen in a vacuum. They impact how value is delivered, who is responsible for what, and how the business operates.
+
+By understanding the business side, we make sure our technical decisions stay relevant and useful.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture the business concepts and the underlying wording: Information Map (TOGAF) or similar approach.
+. Optionally, design a view to capture the organization structure: Organization Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view to capture interactions, behaviors, and business rules about digital products and services: Product Viewpoint (ArchiMate) or similar approach.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Consolidate the business vocabulary from the available documents.
+* Spot synonyms and terms used with different meanings.
+* Propose gaps between the baseline and the target.
+
+*Stays human*
+
+* Settle the vocabulary: it belongs to the business.
+
+*Checkpoint*
+
+* A business stakeholder validates the vocabulary; the validation is a line of the Change Log.
+* Each term keeps its source, in the Definitions table of the Architecture Work Template.
+* A gap proposed by the assistant enters the analysis only once confirmed.
+
+==== Information Map (TOGAF)
+
+This map lists the words the business uses for what it handles and shows how they connect. It gives everyone a common vocabulary before any application or data store is discussed.
+
+Reference: TOGAF® Standard — Architecture Content, link:https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_03_29[Information Map].
+
+The information mapping technique is well described in the TOGAF series guide: link:https://pubs.opengroup.org/togaf-standard/togaf-series-guide-information-mapping/index.html[Information Mapping].
+
+==== Organization Viewpoint (ArchiMate)
+
+This viewpoint shows the teams and units involved and how they fit together. Use it to see who holds which responsibility and where a change of organization is needed.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Organization-Viewpoint[Organization Viewpoint].
+
+==== Product Viewpoint (ArchiMate)
+
+This viewpoint shows what is offered to customers and which services, agreements, and channels it is built from. Use it to see which existing services the offer reuses and which ones still have to be built.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Product-Viewpoint[Product Viewpoint].
+
+=== 🧩 Design the Information Systems Architecture
+
+*What are we doing?*
+
+We’re designing a small set of views to describe the Information Systems Architecture—that means we capture how systems interact and how data flows. This includes the baseline situation, the target scenario, or both.
+
+*Who participates in it?*
+
+This is mainly done by us, the practitioners.
+
+But we should involve stakeholders, especially when evaluating alternatives. Their feedback ensures our assumptions are grounded and our designs are aligned with expectations.
+
+*Why are we doing it?*
+
+We do this for two reasons:
+
+* To understand the impact on the information systems.
+* To confirm that changes in other architecture domains—like business or technology—are actually relevant to the stakeholders.
+
+This is not just about documenting apps and data. It’s about making sure the systems architecture supports the change we’re trying to achieve.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture structure and relationships between applications: Application Structure Viewpoint (ArchiMate), C4 Model diagrams, or similar approaches.
+. Design a view to capture the data structures and their relationships: Information Structure Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view to capture the relationships between applications and data: Application/Data Matrix (TOGAF) or similar approach.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+. Manage possible alternatives by documenting their differences, establishing criteria, and conducting a benchmark. Record the retained alternative and the stakeholder who validated it.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Rebuild the application/data matrix from the available documents.
+* Spot gaps, such as missing or duplicated data.
+* Generate alternatives.
+* Challenge a design: ask what is missing or what contradicts a constraint.
+
+*Stays human*
+
+* Weigh the criteria.
+* Choose the alternative.
+
+*Checkpoint*
+
+* A gap spotted by the assistant enters the analysis only once confirmed.
+
+==== Application Structure Viewpoint (ArchiMate)
+
+This viewpoint is the map of the software: which applications and components exist, which data each one keeps, and how they are split. Use it to mark what the work adds, changes, or retires.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Application-Structure-Viewpoint[Application Structure Viewpoint].
+
+==== C4 Model diagrams
+
+The C4 model is a framework for visualizing the architecture of software systems. It provides a way to describe the system at different levels of detail, from high-level context diagrams to detailed component diagrams.
+
+More information can be found on the C4 Model website: link:https://c4model.com[https://c4model.com].
+
+==== Information Structure Viewpoint (ArchiMate)
+
+This viewpoint shows the data the organization manages: the information it holds and how those pieces relate to each other. It helps agree on a shared structure of the data before designing the applications that use it.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Information-Structure-Viewpoint[Information Structure Viewpoint].
+
+==== Application/Data Matrix (TOGAF)
+
+This matrix puts the applications on one axis and the data entities on the other, and each cell says how the application uses the entity, e.g., read or write. Read it to find candidate gaps: an entity that no application handles, several applications that change the same entity, or the same data kept in two places.
+
+Reference: TOGAF® Standard — Architecture Content, link:https://pubs.opengroup.org/togaf-standard/architecture-content/chap03.html#tag_03_06_04_03[Application/Data Matrix].
+
+=== 🔌 Design the Technology Architecture
+
+*What are we doing?*
+
+We’re creating a few views that describe either the Baseline, the Target, or both. These views allow us to understand how technology and infrastructure will evolve—and ensure those changes support the broader architecture work.
+
+*Who participates in it?*
+
+Mainly, this action is driven by us, the practitioners. But key stakeholders are also involved, especially when we evaluate alternatives to decide which solution makes the most sense.
+
+*Why are we doing it?*
+
+We’re doing this for two key reasons.
+
+First, to understand the impact on technology usage and infrastructure implementation.
+
+Secondly, to confirm that technology changes align with the rest of the architecture—business, data, application—and are meaningful to stakeholders.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design views to capture the context of the technology changes: Technology Viewpoint (ArchiMate), C4 Model diagrams, or similar approaches.
+. Optionally, when the work involves physical equipment, design views to capture the physical elements: Physical Viewpoint (ArchiMate), C4 Model deployment diagrams, or similar approaches.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+. Manage possible alternatives by documenting their differences, establishing criteria, and conducting a benchmark. Record the retained alternative and the stakeholder who validated it.
+. Optionally, design views based on code analysis to highlight changes in the codebases.
+. Optionally, perform quick security-focused analyses such as STRIDE, DREAD, etc.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Analyze the codebase.
+* Perform a first STRIDE pass.
+* Compare technology options.
+* Play a security stakeholder and raise the objections they might raise.
+
+*Stays human*
+
+* Validate a security or compliance constraint.
+
+*Checkpoint*
+
+* Each technical statement cites its source.
+* A specialist reviews the security findings; the review is a line of the Change Log.
+
+==== Technology Viewpoint (ArchiMate)
+
+This viewpoint shows the platforms the applications run on: servers, networks, databases, middleware. Use it to see which infrastructure the solution needs and what has to change in it.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Technology-Viewpoint[Technology Viewpoint].
+
+==== C4 Model diagrams
+
+The classical C4 Model diagrams can be used to capture the technology architecture. The C4 model provides a way to describe the system at different levels of detail, from high-level context diagrams to detailed component diagrams.
+
+This can overlap with the Information Systems Architecture, where C4 Model diagrams can also be used, because the C4 Model mixes both concerns: information systems and technology.
+
+More information can be found on the C4 Model website: link:https://c4model.com[https://c4model.com].
+
+==== Physical Viewpoint (ArchiMate)
+
+This viewpoint shows the physical side of the solution: machines and devices in the field, and how they are connected. Use it when the work involves equipment, not only software.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Physical-Viewpoint[Physical Viewpoint].
+
+==== C4 Model deployment diagrams
+
+The C4 Model deployment diagrams can be used to capture the technology architecture or the physical architecture. Again, the C4 Model draws no boundary between the Physical and Technology layers.
+
+More information can be found on the C4 Model website: link:https://c4model.com/diagrams/deployment[Deployment diagram on c4model.com].
+
+==== Threat Modeling
+
+Threat modeling is an approach to identify and mitigate potential security threats in the architecture. It can be performed using various techniques such as STRIDE or DREAD.
+
+STRIDE is a mnemonic that stands for Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege. It helps identify potential threats in the architecture.
+
+DREAD is a risk assessment model that stands for Damage, Reproducibility, Exploitability, Affected Users, and Discoverability. It helps prioritize threats based on their potential impact. However, DREAD is subject to criticism for its subjectivity and lack of standardization.
+
+STRIDE and DREAD are often used in conjunction.
+
+=== 📦 Consolidate the Work Packages
+
+*What are we doing?*
+
+We’re consolidating all the gaps we identified in the previous actions, and we define the work packages that fill them.
+
+A work package is a piece of work that fills one or more gaps.
+
+We create views, especially a table, that show what needs to be done, and how those tasks relate to one another.
+
+*Who participates in it?*
+
+Mainly us, the practitioners. But we should definitely bring in stakeholders for feedback—especially when it comes to refining work effort estimates and checking dependencies.
+
+*Why are we doing it?*
+
+Because, at the end of the day, stakeholders don’t care about diagrams—they care about timing. About scope. About delivery.
+
+Work packages are the unit of measurement for architectural impact. They let us turn analysis into action.
+
+Also, when we model these work packages, we often uncover hidden dependencies or risks. That makes this step essential for risk mitigation, too.
+
+*How do we do it?*
+
+. List all the gaps identified in the previous actions.
+. Define the work packages: each work package fills one or more gaps and keeps the link to them.
+. Optionally, group the work packages: first by impacted component, later by nature of the work. A small piece of work needs no groups.
+. Refine the work packages.
+.. Identify the actions which are expected to fill the gaps.
+.. Identify the dependencies between work packages.
+.. Estimate the work effort for each work package.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Consolidate the gaps of the previous actions.
+* Propose how to split the gaps into work packages, and how to group the work packages.
+* Detect dependencies between work packages.
+
+*Stays human*
+
+* Commit to the effort: the assistant never fills it.
+* Assign the responsibilities.
+
+*Checkpoint*
+
+* Each work package keeps the link to its gaps.
+* The people who will do the work review the estimates; the review is a line of the Change Log.
+
+=== 🧭 Design the Course of Action
+
+*What are we doing?*
+
+We’re creating views that explain how to get from where we are, to where we want to be—the Course of Action.
+
+It’s a rationalized plan. It connects the work packages we identified earlier into a coherent path toward the target state.
+
+This plan includes estimates, dependencies, and ideally, risks and possible mitigations.
+
+*Who participates in it?*
+
+Mainly us, again, the practitioners. But we need stakeholders for feedback, validation, and sometimes approval.
+
+*Why are we doing it?*
+
+Because stakeholders need to plan.
+
+They need to assess impact.
+
+And they need to understand the deliverables, timeline, and potential risks of the architecture work.
+
+*How do we do it?*
+
+. Identify the phases: a phase delivers one or more work packages, or groups of work packages.
+. Sort the work packages by priority and dependencies. A phase depends on another when one of its work packages depends on a work package of the other.
+. Design views to show the execution of the Course of Action over time: Implementation and Migration Viewpoint (ArchiMate) or similar approaches.
+. Optionally, perform a risk assessment to identify potential risks and mitigations, and name an owner for each risk.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Propose phases.
+* Check that the order of the phases respects the dependencies between work packages.
+* List risks.
+
+*Stays human*
+
+* Prioritize.
+* Rate a risk: the assistant never fills its likelihood or its impact.
+* Accept a risk.
+* Approve the plan.
+
+*Checkpoint*
+
+* Each risk has a named owner.
+* The stakeholder accountable for the plan approves it; the approval is a line of the Change Log.
+
+==== Implementation and Migration Viewpoint (ArchiMate)
+
+This viewpoint ties each planned project to the architecture elements it delivers and to the intermediate states it reaches. Use it to check that every goal is covered by some project and that the order of the projects respects the dependencies between them.
+
+Reference: ArchiMate® 3.2 Specification, link:https://pubs.opengroup.org/architecture/archimate32-doc/ch-Example-Viewpoints.html#sec-Implementation-and-Migration-Viewpoint[Implementation and Migration Viewpoint].
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===
+
+[bibliography]
+== 📚 References
+
+* [[[togaf]]] The TOGAF® Standard (may require a free Open Group account): https://pubs.opengroup.org/togaf-standard/
+* [[[archimate32]]] ArchiMate® 3.2 Specification (may require a free Open Group account): https://pubs.opengroup.org/architecture/archimate32-doc/
+* [[[c4model]]] C4 Model: https://c4model.com/
+
+ArchiMate® and TOGAF® are registered trademarks of The Open Group. The descriptions of the viewpoints and diagrams in this document are the author's own words.
+
+== 📄 License
+
+Quick Technical Architecture Method  © 2025 by Thibault Morin is licensed under CC BY-NC 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc/4.0/

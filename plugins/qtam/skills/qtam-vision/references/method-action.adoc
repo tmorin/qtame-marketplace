@@ -1,0 +1,147 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 🎯 Design the Architecture Vision
+
+*What are we doing?*
+
+We ensure that the expected outcome of the architecture work is clearly understood. This means everyone involved knows what success looks like before the work begins.
+
+We also confirm that the scope of work required for the analysis is approved. Without this agreement, we risk wasting time on unclear or misaligned expectations.
+
+*Who participates in it?*
+
+We, as practitioners, work together with the stakeholders involved in the architecture process. The action is mainly performed by the architecture practitioner.
+
+Stakeholders are important to confirm a shared understanding of the scope and objectives. Moreover, their involvement ensures that the work stays relevant and grounded.
+
+*Why are we doing it?*
+
+We do this to gather upfront as much information as possible about the context of the architecture work.
+
+When we have this clarity from the start, it helps us reduce misunderstandings, align with stakeholder expectations, and define boundaries that are both realistic and achievable.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design a view to capture the context of the architecture work: Motivation Viewpoint (ArchiMate) or similar approach.
+Explicitly identify and document:
+- Stakeholders and their concerns
+- Drivers (business, technical, regulatory)
+- Goals and expected outcomes
+- Requirements (functional and non-functional)
+- Principles (guidelines shaping the design)
+. Optionally, design a view to highlight the outcomes of the architecture work: Strategy Viewpoint (ArchiMate) or similar approach.
+. Optionally, design a view that describes what will exist once the architecture is implemented: Solution Concept diagram (TOGAF) or similar approach.
+. Define the scope of the architecture work across the four dimensions used by the TOGAF Standard:
+- Breadth: what part of the enterprise is addressed (e.g., business unit, process, region, or team).
+- Depth: the level of detail expected (strategic, tactical, operational).
+- Time Period: the time horizon (baseline, interim target, long-term).
+- Domains: the architecture layers in scope (business, information systems, technology).
+. Document the main objective of the architecture work (SMART).
+Validate the objective against both the defined scope and the stakeholder map to ensure it is realistic, feasible, and aligned.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Summarize interview notes and sort them into stakeholders, concerns, drivers, goals, requirements, and principles.
+* Prepare interview questions.
+* Draft a first SMART objective, to be reviewed with the stakeholders.
+
+*Stays human*
+
+* Define the scope.
+* Negotiate the objective and the scope with the stakeholders.
+
+*Checkpoint*
+
+* Every element of the motivation view cites its source: who said it, and when, the document it comes from, or the practitioner.
+* The stakeholders approve the scope and the objective; the approval is a line of the Change Log of the Architecture Work Template.
+* The summary was reread against the raw notes: no condition was lost, such as the legal obligation behind a requirement.
+
+==== Motivation Viewpoint (ArchiMate)
+
+This viewpoint puts on one page who has a stake in the work, what drives them, and what they expect from it. It gives the rest of the work a reason, so that every later choice can be traced back to a stakeholder.
+
+Reference: ArchiMate® 3.2 Specification, Motivation Viewpoint.
+
+The motivation viewpoint is used to capture the context of the architecture work. It helps to:
+
+. Identify the stakeholders and their concerns.
+. Identify the internal and external drivers, such as requirements, constraints, and principles, associated with their concerns.
+. Identify the goals and outcomes from the stakeholders' point of view.
+
+==== Strategy Viewpoint (ArchiMate)
+
+This viewpoint links the direction taken by the enterprise to the capabilities and resources it relies on and to the outcomes it expects. Use it when the change touches what the business intends to become, not only how it runs today.
+
+Reference: ArchiMate® 3.2 Specification, Strategy Viewpoint.
+
+==== Solution Concept diagram (TOGAF)
+
+This diagram is a first rough drawing of the answer, made before any detailed modeling. It gives the stakeholders a shared picture of where the work is heading and points to the areas that deserve a closer look.
+
+Reference: TOGAF® Standard — Architecture Content, Solution Concept Diagram.
+
+==== Objective of the architecture work
+
+The objective of the architecture work should be SMART:
+
+* S – Specific: The objective should be clear and unambiguous, detailing exactly what is to be accomplished.
+* M – Measurable: There should be criteria for measuring progress and success. It answers the question: _How will you know when it’s done?_
+* A – Achievable: The objective should be realistic, considering available resources and constraints.
+* R – Relevant: The objective should align with stakeholder expectations and practitioner(s) skills.
+* T – Time-bound: The objective should have a defined timeline or deadline to create urgency and focus.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===

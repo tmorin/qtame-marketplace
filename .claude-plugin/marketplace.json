@@ -1,0 +1,15 @@
+{
+  "name": "qtame-marketplace",
+  "description": "Skills for the Quick Technical Architecture Method (QTAM): six actions and a read-only review of the Architecture Work Template.",
+  "owner": {
+    "name": "Thibault Morin"
+  },
+  "plugins": [
+    {
+      "name": "qtam",
+      "source": "./plugins/qtam",
+      "description": "Quick Technical Architecture Method: an entry skill, one skill per action, and a read-only review of the filled Architecture Work Template. The assistant proposes, the practitioner verifies, the stakeholder decides.",
+      "category": "architecture"
+    }
+  ]
+}

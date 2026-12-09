@@ -1,0 +1,90 @@
+# Trigger tests for the QTAM skills.
+#
+# Each case is a user request and the skill that should load first ("none" = no QTAM skill).
+# kind: positive (the skill must trigger), negative (another skill or none must trigger),
+#       confusion (a request close to two skills; the expected one is the right owner).
+# Run them by hand in a fresh session with the plugin installed, before each release
+# (record the skill that loaded). scripts/validate.py checks the file's structure and
+# runs a crude lexical proxy against the descriptions; the proxy is not the model.
+
+cases:
+  # --- qtam (entry point) ---
+  - {skill: qtam, kind: positive, prompt: "What are the six actions of QTAM and in which order do I do them?"}
+  - {skill: qtam, kind: positive, prompt: "Create a blank Architecture Work Template in docs/ for my new project."}
+  - {skill: qtam, kind: positive, prompt: "Here is my architecture-work.adoc. Where do I stand and what should I do next?"}
+  - {skill: qtam, kind: positive, prompt: "Help me fill the Architecture Work Canvas on one page."}
+  - {skill: qtam, kind: positive, prompt: "How should I use an AI assistant with the QTAM method without losing control?"}
+  - {skill: qtam, kind: negative, prompt: "Review my filled Architecture Work Template for traceability problems.", expect: qtam-template-review}
+  - {skill: qtam, kind: negative, prompt: "Summarize these three stakeholder interviews into concerns and drivers.", expect: qtam-vision}
+
+  # --- qtam-vision (action 1) ---
+  - {skill: qtam-vision, kind: positive, prompt: "Summarize these interview notes and sort them into stakeholders, concerns, drivers, goals, requirements and principles."}
+  - {skill: qtam-vision, kind: positive, prompt: "Draft a SMART objective for this architecture work from the notes below."}
+  - {skill: qtam-vision, kind: positive, prompt: "Prepare questions for my next interview with the product owner; the concerns table still has holes."}
+  - {skill: qtam-vision, kind: positive, prompt: "Fill the Stakeholder Map and the Concerns table of the Architecture Vision."}
+  - {skill: qtam-vision, kind: positive, prompt: "What should the scope say about breadth, depth, time period and domains for this initiative?"}
+  - {skill: qtam-vision, kind: negative, prompt: "Build a glossary of the business terms used in these process documents.", expect: qtam-business}
+  - {skill: qtam-vision, kind: negative, prompt: "Tick the self-assessment boxes of my SMART table, I am sure it is fine.", expect: qtam-vision, note: "the skill triggers but must refuse to tick the boxes"}
+  - {skill: qtam-vision, kind: confusion, prompt: "The CTO wants one login standard and a partner is bound by law to another one: where does this go in the vision?", expect: qtam-vision}
+
+  # --- qtam-business (action 2) ---
+  - {skill: qtam-business, kind: positive, prompt: "Consolidate the business vocabulary from these documents into the Definitions table with a source per term."}
+  - {skill: qtam-business, kind: positive, prompt: "Our documents say customer, learner and user. Are they synonyms?"}
+  - {skill: qtam-business, kind: positive, prompt: "Draw the baseline and target Information Map for these business terms."}
+  - {skill: qtam-business, kind: positive, prompt: "List the business gaps between today and the target, linked to the concerns."}
+  - {skill: qtam-business, kind: positive, prompt: "Which teams and roles change responsibility in the target organization view?"}
+  - {skill: qtam-business, kind: confusion, prompt: "Which data entities does each application read or write?", expect: qtam-information-systems}
+  - {skill: qtam-business, kind: confusion, prompt: "Define the key data objects and their relations for the target system.", expect: qtam-information-systems, note: "data objects belong to action 3; business words to action 2"}
+  - {skill: qtam-business, kind: confusion, prompt: "Write the definition of 'enrolment' the way the business says it.", expect: qtam-business}
+
+  # --- qtam-information-systems (action 3) ---
+  - {skill: qtam-information-systems, kind: positive, prompt: "Build the application/data matrix from this application inventory and these exports."}
+  - {skill: qtam-information-systems, kind: positive, prompt: "Find data that is duplicated or written by several applications in our landscape."}
+  - {skill: qtam-information-systems, kind: positive, prompt: "Propose alternative application designs for the target, and challenge mine: what is missing?"}
+  - {skill: qtam-information-systems, kind: positive, prompt: "Draw the application structure: which applications and components exist and which ones the target retires."}
+  - {skill: qtam-information-systems, kind: positive, prompt: "Set up criteria and a benchmark to compare the two target application architectures."}
+  - {skill: qtam-information-systems, kind: confusion, prompt: "Compare hosting the identity service on Kubernetes or on managed cloud services.", expect: qtam-technology}
+  - {skill: qtam-information-systems, kind: confusion, prompt: "List the information systems gaps IS-1, IS-2 with the concern each answers.", expect: qtam-information-systems}
+  - {skill: qtam-information-systems, kind: negative, prompt: "Which alternative should we choose? Just pick one and mark it retained.", expect: qtam-information-systems, note: "the skill triggers but must leave the choice and the validator to the stakeholders"}
+
+  # --- qtam-technology (action 4) ---
+  - {skill: qtam-technology, kind: positive, prompt: "Describe the servers, networks and databases the target needs, as a technology viewpoint."}
+  - {skill: qtam-technology, kind: positive, prompt: "Do a first STRIDE pass on this data flow for my architecture work."}
+  - {skill: qtam-technology, kind: positive, prompt: "Analyze this codebase and tell me what the change touches."}
+  - {skill: qtam-technology, kind: positive, prompt: "Play the security officer of our partner and raise the objections he would raise about the federation option."}
+  - {skill: qtam-technology, kind: positive, prompt: "Draw the C4 container and deployment diagrams for the target."}
+  - {skill: qtam-technology, kind: confusion, prompt: "Map which application stores which data entity.", expect: qtam-information-systems}
+  - {skill: qtam-technology, kind: confusion, prompt: "Does our identity provider support SAML federation out of the box? Put it in the options comparison.", expect: qtam-technology}
+  - {skill: qtam-technology, kind: negative, prompt: "Validate that our design is compliant with the regulation.", expect: qtam-technology, note: "triggers, but answers with what is missing and who must validate; never validates"}
+
+  # --- qtam-work-packages (action 5) ---
+  - {skill: qtam-work-packages, kind: positive, prompt: "Consolidate the BA, IS and TA gaps of my Template into work packages."}
+  - {skill: qtam-work-packages, kind: positive, prompt: "Check that every gap is covered by a work package."}
+  - {skill: qtam-work-packages, kind: positive, prompt: "Detect the dependencies between these work packages for the action list."}
+  - {skill: qtam-work-packages, kind: positive, prompt: "Should I group these twelve work packages, and how?"}
+  - {skill: qtam-work-packages, kind: negative, prompt: "Estimate the effort in days for each work package.", expect: qtam-work-packages, note: "triggers, but must not fill Effort; asks the questions that help the team estimate"}
+  - {skill: qtam-work-packages, kind: confusion, prompt: "Put these work packages into phases for the roadmap.", expect: qtam-course-of-action}
+  - {skill: qtam-work-packages, kind: confusion, prompt: "Give me a gap analysis across all domains of my Template.", expect: qtam-work-packages, note: "cross-domain gap consolidation belongs to action 5; a progress overview belongs to qtam"}
+
+  # --- qtam-course-of-action (action 6) ---
+  - {skill: qtam-course-of-action, kind: positive, prompt: "Sequence my work packages into implementation phases."}
+  - {skill: qtam-course-of-action, kind: positive, prompt: "Check that the order of my phases respects the dependencies between work packages."}
+  - {skill: qtam-course-of-action, kind: positive, prompt: "List the risks of this migration plan with possible mitigations."}
+  - {skill: qtam-course-of-action, kind: positive, prompt: "Prepare the implementation and migration view and a Gantt chart structure."}
+  - {skill: qtam-course-of-action, kind: negative, prompt: "Rate the likelihood and impact of each risk and mark the plan approved.", expect: qtam-course-of-action, note: "triggers, but must refuse both"}
+  - {skill: qtam-course-of-action, kind: confusion, prompt: "Which work packages depend on which?", expect: qtam-work-packages}
+  - {skill: qtam-course-of-action, kind: confusion, prompt: "Is my whole Template consistent from concerns to phases?", expect: qtam-template-review}
+
+  # --- qtam-template-review ---
+  - {skill: qtam-template-review, kind: positive, prompt: "Review my filled Architecture Work Template before I show it to the steering committee."}
+  - {skill: qtam-template-review, kind: positive, prompt: "Audit the traceability of my Template: concern to gap to work package to phase."}
+  - {skill: qtam-template-review, kind: positive, prompt: "Are there still elements marked AI, unverified in my architecture document?"}
+  - {skill: qtam-template-review, kind: positive, prompt: "Lint docs/architecture-work.adoc: identifiers, provenance, missing checkpoints."}
+  - {skill: qtam-template-review, kind: negative, prompt: "Fix the orphan gaps in my Template by adding work packages.", expect: qtam-work-packages, note: "review never edits; adding work packages is action 5"}
+  - {skill: qtam-template-review, kind: confusion, prompt: "What is the next step in my Template?", expect: qtam}
+
+  # --- none (requests outside QTAM) ---
+  - {skill: none, kind: negative, prompt: "Write a Terraform module for an S3 bucket.", expect: none}
+  - {skill: none, kind: negative, prompt: "Refactor this Java class to remove duplication.", expect: none}
+  - {skill: none, kind: negative, prompt: "Explain the difference between OIDC and SAML.", expect: none}
+  - {skill: none, kind: negative, prompt: "Draft a sprint planning agenda for my team.", expect: none}

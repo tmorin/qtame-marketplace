@@ -1,0 +1,830 @@
+= Architecture Work Template
+:description: A template for documenting technical architecture work according to the Quick Technical Architecture Method.
+:author: Thibault Morin
+:toc:
+:revdate: 2026-12-09
+:revnumber: 0.4
+
+== 📅 Change Log
+
+TIP: The purpose of the change log is to keep track of changes made to the document. It should be updated each time a change is made, with the date, author, and a brief description of the change.
+
+TIP: Checkpoints. Each action of the method ends with a checkpoint done by a person, such as the approval of the scope, the validation of the vocabulary, or the approval of the plan. Record each one as a line: the date, who checked or approved, and what, e.g., "Vocabulary validated by the Product Owner" or "Plan approved by the CTO".
+
+[TIP,caption="AI TIP"]
+When an AI assistant helped with a change, add a line that says which parts it helped with and who verified them, e.g., "AI-assisted: summary of the interviews, verified by the practitioner with the Product Owner".
+
+|===
+|When? |Who? |What?
+
+|#date of the change#
+|#author of the change#
+|#description of the change#
+
+|#date of the change#
+|#author of the change#
+|#AI-assisted: which parts, verified by whom#
+
+|#date of the checkpoint#
+|#who checked or approved#
+|#what was checked or approved#
+|===
+
+NOTE: Template revision 0.4 (2026-12-09, Thibault Morin): adds the conventions for identifiers and provenance, the Canvas correspondence, the AI tips, the concerns of the stakeholders, the alternatives assessment, the dependencies between work packages in the action list, an owner for each risk, and the references. The descriptions of the views are rewritten in the author's own words instead of quoting The Open Group. Stakeholders and Scope are no longer optional; the grouping of work packages and the Physical Viewpoint are optional, and a phase can refer to work packages directly. The wording is aligned with the Quick Technical Architecture Method (practitioner, scope domains, gaps linked to concerns). The Definitions move to the Business Architecture as a table with the source of each term, the checkpoints are recorded in the Change Log, the stakeholder map is split into a Stakeholder Map and a Concerns table, and the phases have no Alternative column. Remove this note when the template is used.
+
+== 📖 Introduction
+
+TIP: The purpose of the introduction is to provide context for the architecture work. It should include the purpose of the document, the conventions, and any relevant background information. The key terms are defined in the Definitions table of the Business Architecture.
+
+=== Purpose
+
+TIP: Explain why it is important to perform the architecture work. For instance, it may be related to a change request that is significant or can be implemented in different ways, requiring the approval of stakeholders. Therefore, the architecture work is needed to clarify the options and support decision-making.
+
+=== Conventions
+
+TIP: Identifiers. Give each concern, gap, work package, group, and phase a short identifier, and keep it once given, even when the item is renamed or moved. The tables refer to each other with these identifiers: a gap points to the concerns it answers, or to the business gap it follows from, a work package to its gaps, a group to its work packages, a phase to its work packages or groups. Suggested prefixes: `C-1` for a concern, `BA-1`, `IS-1`, `TA-1` for a gap of the Business, Information Systems, or Technology Architecture, `WP-1` for a work package, `GR-1` for a group, `PH-1` for a phase. Never reuse the identifier of a deleted item. Example of a chain: concern C-2 is answered by gap IS-1, gap IS-1 is filled by work package WP-3, and WP-3 is delivered by phase PH-1. Read backwards, every phase leads to at least one concern; read forwards, every concern leads to a phase or to a note that says why it is not addressed.
+
+TIP: Provenance. Cite the source of each element: a stakeholder (who, and when), a document, or the practitioner. In a table, write it in the Notes column; when a cell holds several elements, write the source after each one, in brackets. In a diagram, list the sources under the diagram. For the vocabulary, the Source column of the Definitions table plays this role. An element proposed by an AI assistant and not checked yet carries the plain-text marker `AI, unverified`, distinct from the `+#...#+` highlights of the template placeholders. Once the element is checked, replace the marker with the source that confirms it. An element still marked `AI, unverified` never reaches a deliverable presented to stakeholders.
+
+TIP: AI assistance. An AI assistant is optional. The rules are in the AI Assistance section of the Quick Technical Architecture Method: the assistant proposes, the practitioner verifies, the stakeholder decides. The AI TIP boxes of this template apply them section by section. Before giving interview notes, documents, or code to an assistant, classify them, use only a service the organization has approved, and anonymize when needed.
+
+=== Canvas Correspondence
+
+TIP: The Architecture Work Canvas (revision 0.2) summarizes the architecture work on one page. Each tile of the Canvas is filled from one or more sections of this template. The Canvas has no tile for the Information Systems and Technology Architectures, the alternatives, or the risks: their content reaches the Canvas through the work packages and the phases. When a tile points to an optional section that was skipped, fill the tile directly. The example of the Canvas uses its own short identifiers (wA1, p1, m1); use the identifiers of this template instead.
+
+.Introduction: Canvas Correspondence
+[%header,cols="2,1,3"]
+|===
+|Canvas tile
+|Action
+|Template sections
+
+|Header: name of the initiative, revision, date
+|-
+|Document title, Change Log
+
+|🎯 Objective
+|1
+|Introduction: Purpose; Architecture Vision: Scope of the Architecture Work, Objective of the Architecture Work
+
+|🎯 Stakeholders & Concerns
+|1
+|Architecture Vision: Stakeholders (Stakeholder Map, Concerns table)
+
+|🎯 Internal and External Factors
+|1
+|Architecture Vision: Stakeholders (Drivers column of the Stakeholder Map, Requirements and Principles columns of the Concerns table), Motivation View
+
+|🎯 Expected Outcomes
+|1
+|Architecture Vision: Stakeholders (Goals and Outcomes columns of the Stakeholder Map), Strategy Viewpoint (optional)
+
+|🏢 Key Concepts & Terms
+|2
+|Business Architecture: Information Map (Definitions table and diagrams)
+
+|🏢 Business Actors & Roles
+|2
+|Architecture Vision: Stakeholders (business stakeholders); Business Architecture: Organization Viewpoint (optional)
+
+|🏢 Business Impact
+|2
+|Business Architecture: Gap Analysis
+
+|📦 Work Packages
+|5
+|Work Packages: Gap Consolidation, Action List (Actions, Effort, and Notes columns)
+
+|🧭 Phases
+|6
+|Course of Action: Implementation Phases
+
+|🧭 Milestones & Deliverables
+|6
+|Course of Action: Implementation Phases (Deliverables column), Gantt Chart (optional)
+|===
+
+== 🎯 Architecture Vision
+
+TIP: This is where the artefacts of the first action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can prepare interview questions, summarize the interview notes, sort them into stakeholders, concerns, drivers, goals, requirements, and principles, and draft a first objective. Check that each element cites its source and that no condition was lost in the summary. Defining the scope and negotiating the objective stay human, and the assistant never ticks a self-assessment box.
+
+=== Stakeholders
+
+TIP: The stakeholder map helps identify the stakeholders involved in the architecture work. It should include their drivers, concerns, and any other relevant information that will help to model the Motivation View.
+
+TIP: Concerns are what the stakeholders care about in the architecture work. Give each concern its own line in the Concerns table, with an identifier, e.g., C-1, so that the gaps can point back to it.
+
+TIP: Drivers are what pushes the stakeholders to ask for a change: a business, technical, or regulatory pressure. A concern is what a stakeholder cares about in this work; a driver is the reason behind it.
+
+TIP: Goals are the objectives that the stakeholders want to achieve through the architecture work. They shall be related to the drivers. If a goal exists without a driver, either the driver is missing or the goal may not be relevant.
+
+TIP: Outcomes are the results that the stakeholders expect from the fulfilment of the goals. They are the benefits that the stakeholders will gain from the architecture work. It is highly related to the concept of "value" in the business architecture.
+
+TIP: Requirements are the constraints that the stakeholders impose on the architecture work. They can be functional or non-functional requirements.
+
+TIP: Principles are the guidelines that the stakeholders want to follow in the architecture work. They can be related to the design, implementation, or any other aspect of the architecture work. They are often derived from the requirements and help to ensure that the architecture work is aligned with the stakeholders' needs and expectations.
+
+TIP: The Stakeholder Map has one line per stakeholder; the Concerns table has one line per concern and names the stakeholder who raised it.
+
+.Architecture Vision: Stakeholder Map
+|===
+|Stakeholder |Drivers |Goals |Outcomes |Notes
+
+|#the name and role of the stakeholder#
+|#the drivers of the stakeholder#
+|#the goals of the stakeholder#
+|#the outcomes expected by the stakeholder#
+|#the source of each element: who said it, and when, or which document#
+|===
+
+.Architecture Vision: Concerns
+|===
+|ID |Concern |Stakeholder |Requirements |Principles |Notes
+
+|#the identifier of the concern, e.g., C-1#
+|#what the stakeholder cares about#
+|#the stakeholder who raised the concern#
+|#the requirements imposed by the stakeholder about this concern#
+|#the principles the stakeholder wants followed about this concern#
+|#the source of each element: who said it, and when, or which document#
+|===
+
+=== Motivation View
+
+TIP: The motivation view provides the context for the architecture work. It should include the business drivers, constraints, and any other relevant information that helps stakeholders understand the need for and challenges of the architecture work.
+
+TIP: The output of the stakeholder map can help define the motivation view. However, some concepts like requirements and principles may not be directly related to the stakeholders. They can be derived from business drivers, goals, and outcomes, or defined by the practitioner to ensure that the architecture work is aligned with stakeholders' needs and expectations.
+
+#include the diagram here#
+
+=== Strategy Viewpoint #optional#
+
+TIP: Draw this view only when the change touches the direction of the business. Show the course of action chosen, the capabilities and resources it needs, and the outcomes the stakeholders expect from it.
+
+#include the diagram here#
+
+=== Solution Concept diagram #optional#
+
+TIP: Draw one simple picture of the solution you are proposing: its main parts and how they connect. Keep only what a stakeholder needs to grasp the intended outcome at a glance.
+
+#include the diagram here#
+
+=== Scope of the Architecture Work
+
+TIP: The scope defines the boundaries of the architecture work. It is about breadth, depth, time period, architecture domain.
+
+TIP: Breadth defines what part of the enterprise is addressed by the
+architecture work. It can be related to business areas, teams, or regions.
+
+TIP: Depth defines how detailed the architecture work will be. It can be related to the level of abstraction, the level of detail, or the level of granularity.
+
+TIP: Time period defines the time frame of the architecture work. It can be related to the current state, the target state, or any other relevant time frame.
+
+TIP: Architecture domains define the layers of the architecture work: business, information systems (data and applications), and technology.
+
+.Architecture Vision: Scope of the Architecture Work
+|===
+|Aspect |Description |Content |Self-Assessment
+
+|Breadth
+|The breadth defines what part of the enterprise is addressed by the architecture work.
+|#describe the breadth of the architecture work, e.g., business area, team, region#
+|[ ] Yes the breadth is defined!
+
+|Depth
+|The depth defines how detailed the architecture work will be.
+|#describe the depth of the architecture work, e.g., strategic, tactical, operational#
+|[ ] Yes the depth is defined!
+
+|Time Period
+|The time period defines the time frame of the architecture work.
+|#describe the time period of the architecture work, e.g., interim target state, long term#
+|[ ] Yes the time period is defined!
+
+|Architecture Domains
+|The architecture domains define the layers of the architecture work.
+|#describe the architecture domains of the architecture work, e.g., business, information systems, technology#
+|[ ] Yes the architecture domains are defined!
+|===
+
+=== Objective of the Architecture Work
+
+TIP: The objective states what the architecture work must achieve. It should be clear, concise, and aligned with the stakeholders' needs and expectations.
+
+.Architecture Vision: SMART Criteria Assessment
+|===
+|Criteria |Description | Content |Self-Assessment
+
+|Specific
+|The objective should be clear and unambiguous, detailing exactly what is to be accomplished.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Specific!
+
+|Measurable
+|There should be criteria for measuring progress and success. It answers the question: How will you know when it’s done?
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Measurable!
+
+|Achievable
+|The objective should be realistic, considering available resources and constraints.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Achievable!
+
+|Relevant
+|The objective should align with stakeholder expectations and practitioner(s) skills.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Relevant!
+
+|Time-bound
+|The objective should have a defined timeline or deadline to create urgency and focus.
+|#type the part of the objective matching the criterion#
+|[ ] Yes the objective is Time-bound!
+|===
+
+TIP: Assess the objective against the architecture scope and stakeholder map. Use the table below to ensure relevance. Objectives not covered by the current scope should be revised or trigger a reassessment of the scope.
+
+.Architecture Vision: Relevancy Assessment Criteria
+|===
+|Scope Aspect |Assessment Question |Guidance | Self-Assessment
+
+|Breadth
+|Does the objective directly address the part(s) of the enterprise defined in the scope?
+|Objectives should not target areas outside the defined business area, domain, or team unless scope is redefined.
+|[ ] Yes the objective is relevant to the breadth of the scope!
+
+|Depth
+|Is the objective achievable at the level of detail described (strategic, tactical, operational)?
+|Avoid objectives that imply too detailed or too high-level work beyond what was scoped.
+|[ ] Yes the objective is relevant to the depth of the scope!
+
+|Time Period
+|Is the objective realistic within the time period defined (e.g., interim target state vs. long term)?
+|Long-term objectives should be broken down if the scope is short-term.
+|[ ] Yes the objective is relevant to the time period of the scope!
+
+|Architecture Domains
+|Does the objective correspond to one or more of the architecture domains defined (e.g., tech only)?
+|If only Information Systems and Technology are in scope, avoid objectives about the Business Architecture.
+|[ ] Yes the objective is relevant to the architecture domains of the scope!
+
+|===
+
+#include the full objective here#
+
+== 🏢 Business Architecture
+
+TIP: This is where the artefacts of the second action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can consolidate the business vocabulary from the available documents, spot synonyms, and propose gaps. The vocabulary belongs to the business: a business stakeholder validates it, and each term keeps its source.
+
+=== Information Map
+
+TIP: List the words the business uses for the things it handles (e.g., order, invoice, subscription), write each definition the way the business says it, and draw how the words relate. Start with the few words that come up in every interview.
+
+==== Definitions
+
+TIP: One line per term, with the source of its definition. Other key terms of the document, technical ones included, can be added too.
+
+.Business Architecture: Definitions
+[%header,cols="2,4,2"]
+|===
+|Term
+|Definition
+|Source
+
+|#the term#
+|#its definition, in the words of the business#
+|#who gave or validated the definition, and when, or which document#
+|===
+
+==== Baseline Information Map
+
+#include the baseline diagram here#
+
+==== Target Information Map
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Organization Viewpoint #optional#
+
+TIP: Show the teams, units, and roles involved in the work and how they fit together. Mark who is responsible for what, and highlight the responsibilities that move between the baseline and the target.
+
+==== Baseline Organization Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Organization Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Product Viewpoint #optional#
+
+TIP: Show what is offered to the customer and what it is made of: the services behind it, the agreements, and the channels used to reach the customer. Highlight the services that already exist and those that the target still needs.
+
+==== Baseline Product Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Product Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Gap Analysis
+
+TIP: The gap analysis identifies the differences between the current state and the desired future state of the architecture. It helps to identify the areas that need to be addressed in order to achieve the objectives of the architecture work.
+
+TIP: Each gap has an identifier, e.g., BA-1, and points to the concerns it answers.
+
+.Business Architecture: Gap Analysis
+|===
+|ID |Gap |Description |Concern References |Notes
+
+|#the identifier of the gap, e.g., BA-1#
+|#the name of the gap#
+|#a brief description of the gap, baseline vs target#
+|#the concerns the gap answers, e.g., C-1#
+|#the source of the element, and any other note#
+|===
+
+== 🧩 Information Systems Architecture
+
+TIP: This is where the artefacts of the third action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can rebuild the application/data matrix, spot gaps, generate alternatives, and challenge a design: ask it what is missing or what contradicts a constraint, not to validate the design. A gap it spots enters the gap analysis only once confirmed. Weighing the criteria and choosing the alternative stay human.
+
+TIP: Alternative architectures can pop up during the Information Systems Architecture analysis. Drawing a target diagram for each can be time-consuming, so it is recommended to, as much as possible, represent the target alternatives within the same diagram. This way, the Baseline and Target Architectures can be compared side by side, highlighting the differences and gaps.
+
+=== Application Structure Viewpoint
+
+TIP: Draw the map of the software: the applications and components, the data each one keeps, and how they are split. Highlight what the target adds, changes, or retires.
+
+==== Baseline Application Structure Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Application Structure Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== C4 Model diagrams #optional#
+
+TIP: The C4 model diagrams provide a hierarchical view of the architecture, from the context diagram to the component diagram. They help to visualize the architecture and its components, their relationships, and interactions.
+
+TIP: The C4 model diagrams are optional, but they can be useful to provide a more detailed view of the architecture. They can be used to complement the application structure viewpoint and provide a more comprehensive view of the architecture. They can also just replace the Application Structure Viewpoint.
+
+TIP: The Container Diagram may be too confusing in the Information Systems Architecture section because of its technological nature. It is recommended to use it in the Technology Architecture section instead, where it is more appropriate.
+
+TIP: Drawing a C4 model diagram for the Baseline and another for the Target Architecture can be time-consuming. Therefore, it is recommended to, as much as possible, represent the Baseline and Target Architectures in the same diagram.
+
+TIP: The purpose of the modeling is to identify and highlight gaps, so model the strict minimum.
+
+==== Solution context diagram
+
+TIP: The solution diagram is not defined in the C4 model. Usually, architecture work is about a system or a set of systems within an ecosystem that has defined boundaries. Most of the time, the boundary is the limit of a so-called "solution." Therefore, the diagram starts with the solution and shows persons and systems or other solutions consuming its services, as well as systems or other solutions serving it. This way, in one view, we can see who depends on the solution and who the solution depends on. Then, when we zoom into the Solution box, we find the Container Diagram, which describes the systems composing the solution.
+
+#include the solution context diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+==== System context diagram
+
+TIP: The system context diagram is the first diagram of the C4 model. It provides a high-level overview of the system and its interactions with external entities, such as users and systems. It helps to understand the context in which the system operates and its relationships with external entities.
+
+#include the system context diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Information Structure Viewpoint
+
+TIP: Show the key data objects the business or the applications rely on, and how they relate to each other. It helps check that the applications share the same understanding of the key data, and it is a natural refinement of the Information Map of the Business Architecture.
+
+==== Baseline Information Structure Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Information Structure Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Application/Data Matrix #optional#
+
+TIP: Put the applications in the rows and the data entities in the columns, then write in each cell how the application uses the entity, e.g., read or write. Look for entities written by several applications, data held twice, and entities no application handles: each one is a candidate gap.
+
+.Information Systems Architecture: Application/Data Matrix
+[%header,cols="a,a,a"]
+|===
+|Data → +
+Applications ↓
+|#Data#A#
+|#Data#B#
+
+|#App#A#
+|read
+|
+
+|#App#B#
+|
+|write
+
+|#App#C#
+|read
+|write
+|===
+
+=== Gap Analysis
+
+TIP: The gap analysis identifies the differences between the current state and the desired future state of the architecture. It helps to identify the areas that need to be addressed in order to achieve the objectives of the architecture work.
+
+TIP: Each gap has an identifier, e.g., IS-1. The Concern or Business Gap column lists the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1.
+
+.Information Systems Architecture: Gap Analysis
+|===
+|Alternative |ID |Gap |Description |Concern or Business Gap |Notes
+
+|#the name of the alternative architecture, if any#
+|#the identifier of the gap, e.g., IS-1#
+|#the name of the gap#
+|#a brief description of the gap, baseline vs target#
+|#the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1#
+|#the source of the element, and any other note#
+|===
+
+=== Alternatives
+
+TIP: When several target architectures are possible, compare them against the same criteria and record the one that is retained. Each alternative keeps the name used in the Alternative column of the gap analysis. If there is a single candidate, state it in the retained alternative table and leave the benchmark empty.
+
+TIP: The criteria come from the requirements and principles of the Architecture Vision. The stakeholders weigh the criteria; the practitioner scores the alternatives with them.
+
+.Information Systems Architecture: Criteria and Benchmark
+[%header,cols="3,2,2,2,2"]
+|===
+|Criterion
+|Weight
+|#alternative A#
+|#alternative B#
+|Notes
+
+|#the name of the criterion and the requirement or principle it comes from#
+|#the weight of the criterion, set by the stakeholders#
+|#how alternative A meets the criterion#
+|#how alternative B meets the criterion#
+|#additional notes or comments if needed#
+|===
+
+.Information Systems Architecture: Retained Alternative
+[%header,cols="2,3,2,2,2"]
+|===
+|Retained Alternative
+|Rationale
+|Validated By
+|Date
+|Notes
+
+|#the name of the retained alternative#
+|#why it is retained: the result of the benchmark, or why there is a single candidate#
+|#the name and role of the stakeholder who validated the choice#
+|#the date of the validation#
+|#additional notes or comments if needed#
+|===
+
+== 🔌 Technology Architecture
+
+TIP: This is where the artefacts of the fourth action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can analyze the codebase, perform a first STRIDE pass, compare technology options, and raise the objections a security stakeholder would raise. Each technical statement cites its source, and a specialist reviews the security findings. Validating a security or compliance constraint stays human.
+
+TIP: Alternative architectures can pop up during the Technology Architecture analysis. Drawing a target diagram for each can be time-consuming, so it is recommended to, as much as possible, represent the target alternatives within the same diagram. This way, the Baseline and Target Architectures can be compared side by side, highlighting the differences and gaps.
+
+=== Technology Viewpoint
+
+TIP: Show the platforms the applications run on: servers, networks, databases, middleware. Highlight the infrastructure the target adds, changes, or removes.
+
+==== Baseline Technology Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Technology Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== C4 Model diagrams #optional#
+
+TIP: The C4 model diagrams provide a hierarchical view of the architecture, from the context diagram to the component diagram. They help to visualize the architecture and its components, their relationships, and interactions.
+
+TIP: Guidance on the C4 model diagrams is provided in the Information Systems Architecture section.
+
+==== Container Diagram
+
+TIP: In the technology architecture section, the Container Diagram is the most relevant C4 model diagram. It provides a high-level overview of the technology architecture, showing the containers (applications, databases, etc.) and their relationships.
+
+#include the container diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Physical Viewpoint #optional#
+
+TIP: Fill this view only when the work involves physical equipment. Show the machines and devices, where they are, how they are connected, and what runs on them.
+
+==== Baseline Physical Viewpoint
+
+#include the baseline diagram here#
+
+==== Target Physical Viewpoint
+
+#include the target diagram here#
+
+==== Gaps
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== C4 Model deployment diagrams #optional#
+
+TIP: The C4 model deployment diagrams focus on the physical deployment of the technology architecture. They show how the containers are deployed on the physical infrastructure, including servers, networks, and other hardware or cloud components.
+
+TIP: Guidance on the C4 model diagrams is provided in the Information Systems Architecture section.
+
+==== Deployment Diagram
+
+#include the deployment diagram here#
+
+#highlight the high-level differences between the baseline and target diagrams#
+
+=== Codebase Analysis #optional#
+
+TIP: Some changes may require a codebase analysis to understand the current state of the code and its dependencies. This can help identify potential issues and risks associated with the architecture work.
+
+#include the codebase analysis here#
+
+#highlight the high-level differences between the baseline and target about the codebase#
+
+=== Threat Modeling #optional#
+
+TIP: Threat modeling is used to identify and address potential security threats in an architecture. Techniques like STRIDE and DREAD help analyze and mitigate these risks.
+
+#include the data flow diagram (DFD) here#
+
+#include the STRIDE analysis here#
+
+#include the DREAD analysis here#
+
+=== Gap Analysis
+
+TIP: The gap analysis identifies the differences between the current state and the desired future state of the architecture. It helps to identify the areas that need to be addressed in order to achieve the objectives of the architecture work.
+
+TIP: Each gap has an identifier, e.g., TA-1. The Concern or Business Gap column lists the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1.
+
+.Technology Architecture: Gap Analysis
+|===
+|Alternative |ID |Gap |Description |Concern or Business Gap |Notes
+
+|#the name of the alternative architecture, if any#
+|#the identifier of the gap, e.g., TA-1#
+|#the name of the gap#
+|#a brief description of the gap, baseline vs target#
+|#the concerns the gap answers, e.g., C-1, or the business gap it follows from, e.g., BA-1#
+|#the source of the element, and any other note#
+|===
+
+=== Alternatives
+
+TIP: When several target architectures are possible, compare them against the same criteria and record the one that is retained. Each alternative keeps the name used in the Alternative column of the gap analysis. If there is a single candidate, state it in the retained alternative table and leave the benchmark empty. An alternative that spans both domains keeps the same name here and in the Information Systems Architecture, and is retained once.
+
+TIP: The criteria come from the requirements and principles of the Architecture Vision. The stakeholders weigh the criteria; the practitioner scores the alternatives with them.
+
+.Technology Architecture: Criteria and Benchmark
+[%header,cols="3,2,2,2,2"]
+|===
+|Criterion
+|Weight
+|#alternative A#
+|#alternative B#
+|Notes
+
+|#the name of the criterion and the requirement or principle it comes from#
+|#the weight of the criterion, set by the stakeholders#
+|#how alternative A meets the criterion#
+|#how alternative B meets the criterion#
+|#additional notes or comments if needed#
+|===
+
+.Technology Architecture: Retained Alternative
+[%header,cols="2,3,2,2,2"]
+|===
+|Retained Alternative
+|Rationale
+|Validated By
+|Date
+|Notes
+
+|#the name of the retained alternative#
+|#why it is retained: the result of the benchmark, or why there is a single candidate#
+|#the name and role of the stakeholder who validated the choice#
+|#the date of the validation#
+|#additional notes or comments if needed#
+|===
+
+== 📦 Work Packages
+
+TIP: This is where the artefacts of the fifth action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can consolidate the gaps, propose groupings, and detect dependencies between work packages. Each work package keeps the link to its gaps. The assistant never fills the Effort column: the effort is a commitment, and the people who will do the work review the estimates.
+
+=== Gap Consolidation
+
+TIP: This list consolidates the gaps identified in the previous sections. It provides a high-level overview of the work packages that need to be addressed in order to achieve the objectives of the architecture work.
+
+TIP: Consolidate the gaps of the retained alternative. Fill the Alternative column only when the choice is still open and the work packages are needed to compare the alternatives.
+
+.Work Packages: Gap Consolidation
+[%header,cols="6"]
+|===
+|Alternative
+|Gap References
+|ID
+|Work Package
+|Description
+|Notes
+
+|#the name of the alternative architecture, if any#
+|#the list of gaps related to the work package, e.g., BA-1, IS-2#
+|#the identifier of the work package, e.g., WP-1#
+|#the name of the work package#
+|#a brief description of the work package#
+|#the source of the element, and any other note#
+|===
+
+=== Work Package Grouping #optional#
+
+TIP: Group the work packages when there are too many to plan one by one: first by impacted component, later by nature of the work. A small piece of work needs no groups. The dependencies are identified between work packages, in the Action List.
+
+.Work Packages: Work Package Grouping
+[%header,cols="6"]
+|===
+|Alternative
+|Work Package References
+|ID
+|Group
+|Description
+|Notes
+
+|#the name of the alternative architecture, if any#
+|#the list of work packages in the group, e.g., WP-1, WP-2#
+|#the identifier of the group, e.g., GR-1#
+|#the name of the group#
+|#a brief description of the group#
+|#the source of the element, and any other note#
+|===
+
+=== Action List
+
+TIP: This section provides a list of actions that need to be taken in order to implement the work packages. It helps to identify the tasks that need to be completed and the resources required to complete them.
+
+TIP: The dependencies are identified between work packages: list the work packages that must be completed first.
+
+.Work Packages: Action List
+[%header,cols="6"]
+|===
+|Alternative
+|Work Package
+|Actions
+|Dependencies
+|Effort
+|Notes
+
+|#the name of the alternative architecture, if any#
+|#the identifier of the work package, e.g., WP-1#
+|#the list of actions that need to be taken to implement the work package#
+|#the work packages this one depends on, e.g., WP-2#
+|#the estimated effort required to complete the actions#
+|#who does the work, the priority, and any other note#
+|===
+
+== 🧭 Course of Action
+
+TIP: This is where the artefacts of the sixth action of the Quick Technical Architecture Method are documented.
+
+[TIP,caption="AI TIP"]
+An AI assistant can propose phases, check that their order respects the dependencies between work packages, and list risks. It never fills the likelihood or the impact of a risk. Prioritizing, accepting a risk, and approving the plan stay human: each risk has a named owner, and the stakeholder accountable for the plan approves it.
+
+=== Implementation Phases
+
+TIP: Identifying the implementation phases is crucial for planning and executing the architecture work. It helps to break down the work into manageable phases. A phase delivers work packages, or groups of work packages.
+
+TIP: Order the phases by their dependencies. A phase depends on another when one of its work packages depends on a work package of the other. The Wave column is optional: on large programmes, a wave letter groups the phases that can run in parallel, and a later letter marks a phase that depends on an earlier one.
+
+.Course of Action: Phases
+[%header,cols="11,10,8,10,13,9,12,8"]
+|===
+|Work Package or Group References
+|ID
+|Phase
+|Wave (optional)
+|Deliverables
+|Effort
+|Description
+|Notes
+
+|#the work packages or groups delivered by the phase, e.g., WP-1, WP-2 or GR-1#
+|#the identifier of the phase, e.g., PH-1#
+|#the name of the phase#
+|#the wave or iteration of the phase#
+|#the list of deliverables for the phase#
+|#the estimated effort required to complete the phase, based on estimated actions#
+|#a brief description of the phase#
+|#the source of the element, and any other note#
+|===
+
+=== Implementation and Migration Viewpoint
+
+TIP: Show the planned projects, what each one changes in the architecture, and the intermediate states they reach. Check that every gap is covered by a project and that the order of the projects respects their dependencies.
+
+TIP: The "Course of Action: Phases" table shall provide most of the information needed to fill this section.
+
+#include the implementation and migration viewpoint diagram here#
+
+=== Gantt Chart #optional#
+
+TIP: The Gantt chart provides a visual representation of the implementation phases and their dependencies. It helps to plan and schedule the work packages and actions, ensuring that the architecture work is executed in a timely manner.
+
+#include the Gantt chart here#
+
+=== Risks #optional#
+
+TIP: List the risks associated with the implementation phases. It helps to identify potential issues that may arise during the implementation of the architecture work and to plan for their mitigation.
+
+TIP: Each risk has a named owner, who follows the risk and its mitigation.
+
+.Course of Action: Risks
+[%header,cols="6"]
+|===
+|Risk
+|Likelihood
+|Impact
+|Mitigation
+|Owner
+|Notes
+
+|#a short description of the risk#
+|#how likely the risk is, e.g., unlikely, possible, likely#
+|#how severe its impact is, e.g., marginal, major, critical#
+|#what reduces the likelihood or the impact of the risk#
+|#the name and role of the person who owns the risk#
+|#additional notes or comments if needed#
+|===
+
+=== Implementation Factors #optional#
+
+TIP: This section provides a list of factors that need to be considered during the implementation. It gives the implementation team guidance on how to implement the architecture work and to ensure that it is aligned with the stakeholders' needs and expectations.
+
+TIP: The notes column from the other tables can be used to note the implementation factors when performing the architecture work. This way, it is easy to keep track of the factors that need to be considered during the implementation and just consolidate them in this section.
+
+.Course of Action: Implementation Factors
+[%header,cols="3"]
+|===
+|Factor
+|Description
+|Notes
+
+|#the name of the factor#
+|#a brief description of the factor#
+|#additional notes or comments if needed#
+|===
+
+== 📚 References
+
+The viewpoint names come from the ArchiMate® 3.2 Specification, and the Information Map, the Application/Data Matrix, the Solution Concept diagram, and the four dimensions of the scope come from the TOGAF® Standard. Their descriptions in this template are the author's own words. ArchiMate® and TOGAF® are registered trademarks of The Open Group. The C4 model is the work of Simon Brown (https://c4model.com).
+
+== 📄 License
+
+Architecture Work Template  © 2025 by Thibault Morin is licensed under CC BY-NC 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc/4.0/

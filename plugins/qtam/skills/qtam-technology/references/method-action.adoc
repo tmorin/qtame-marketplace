@@ -1,0 +1,136 @@
+// Excerpt (one action and the AI Assistance section) of "Quick Technical Architecture Method - QTAM", revision 0.3 (2026-12-09),
+// by Thibault Morin, licensed under CC BY-NC 4.0.
+// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.
+
+=== 🔌 Design the Technology Architecture
+
+*What are we doing?*
+
+We’re creating a few views that describe either the Baseline, the Target, or both. These views allow us to understand how technology and infrastructure will evolve—and ensure those changes support the broader architecture work.
+
+*Who participates in it?*
+
+Mainly, this action is driven by us, the practitioners. But key stakeholders are also involved, especially when we evaluate alternatives to decide which solution makes the most sense.
+
+*Why are we doing it?*
+
+We’re doing this for two key reasons.
+
+First, to understand the impact on technology usage and infrastructure implementation.
+
+Secondly, to confirm that technology changes align with the rest of the architecture—business, data, application—and are meaningful to stakeholders.
+
+*How do we do it?*
+
+The action is composed of the following steps:
+
+. Design views to capture the context of the technology changes: Technology Viewpoint (ArchiMate), C4 Model diagrams, or similar approaches.
+. Optionally, when the work involves physical equipment, design views to capture the physical elements: Physical Viewpoint (ArchiMate), C4 Model deployment diagrams, or similar approaches.
+. Document the gaps between the starting point (BASELINE) and the target state (TARGET), and note which stakeholder concern each gap answers.
+. Manage possible alternatives by documenting their differences, establishing criteria, and conducting a benchmark. Record the retained alternative and the stakeholder who validated it.
+. Optionally, design views based on code analysis to highlight changes in the codebases.
+. Optionally, perform quick security-focused analyses such as STRIDE, DREAD, etc.
+
+==== AI assistance
+
+See <<ai-assistance>> for the rules: the assistant proposes, the practitioner verifies, the stakeholder decides.
+
+*Good use*
+
+* Analyze the codebase.
+* Perform a first STRIDE pass.
+* Compare technology options.
+* Play a security stakeholder and raise the objections they might raise.
+
+*Stays human*
+
+* Validate a security or compliance constraint.
+
+*Checkpoint*
+
+* Each technical statement cites its source.
+* A specialist reviews the security findings; the review is a line of the Change Log.
+
+==== Technology Viewpoint (ArchiMate)
+
+This viewpoint shows the platforms the applications run on: servers, networks, databases, middleware. Use it to see which infrastructure the solution needs and what has to change in it.
+
+Reference: ArchiMate® 3.2 Specification, Technology Viewpoint.
+
+==== C4 Model diagrams
+
+The classical C4 Model diagrams can be used to capture the technology architecture. The C4 model provides a way to describe the system at different levels of detail, from high-level context diagrams to detailed component diagrams.
+
+This can overlap with the Information Systems Architecture, where C4 Model diagrams can also be used, because the C4 Model mixes both concerns: information systems and technology.
+
+More information can be found on the C4 Model website: link:https://c4model.com[https://c4model.com].
+
+==== Physical Viewpoint (ArchiMate)
+
+This viewpoint shows the physical side of the solution: machines and devices in the field, and how they are connected. Use it when the work involves equipment, not only software.
+
+Reference: ArchiMate® 3.2 Specification, Physical Viewpoint.
+
+==== C4 Model deployment diagrams
+
+The C4 Model deployment diagrams can be used to capture the technology architecture or the physical architecture. Again, the C4 Model draws no boundary between the Physical and Technology layers.
+
+More information can be found on the C4 Model website: link:https://c4model.com/diagrams/deployment[Deployment diagram on c4model.com].
+
+==== Threat Modeling
+
+Threat modeling is an approach to identify and mitigate potential security threats in the architecture. It can be performed using various techniques such as STRIDE or DREAD.
+
+STRIDE is a mnemonic that stands for Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege. It helps identify potential threats in the architecture.
+
+DREAD is a risk assessment model that stands for Damage, Reproducibility, Exploitability, Affected Users, and Discoverability. It helps prioritize threats based on their potential impact. However, DREAD is subject to criticism for its subjectivity and lack of standardization.
+
+STRIDE and DREAD are often used in conjunction.
+
+[[ai-assistance]]
+== 🤖 AI Assistance
+
+The method doesn't require an AI assistant, and the six actions stay the same with or without one. When an assistant is used, this section sets the rules. Each action ends its steps with a short _AI assistance_ subsection: what the assistant can help with, what stays human, and the checkpoint that closes the action.
+
+"Good use" doesn't mean free use: whatever the assistant produces stays marked "AI, unverified" until the practitioner has checked it against its source. An omission is harder to see than a mistake, so check what is missing, not only what is written.
+
+The rules are independent of any tool or model.
+
+=== The Rule
+
+The assistant proposes, the practitioner verifies, the stakeholder decides.
+
+The assistant helps in four ways:
+
+* *Draft*: a first version of a view, a table, an objective, a list of questions.
+* *Summarize*: interview notes, documents, existing diagrams.
+* *Check*: the consistency between concerns, gaps, work packages, and phases, or a view against a requirement; and challenge a design by asking what is missing.
+* *Play a stakeholder*: raise the objections a given stakeholder might raise, to prepare a meeting.
+
+It informs; it doesn't act. It doesn't send a message, open a ticket, or change a system on the practitioner's behalf.
+
+=== Principles
+
+. *Roles.* The assistant drafts, summarizes, challenges, and checks consistency. The practitioner verifies what the assistant produces, decides what enters the analysis, validates each constraint with the person who owns it, and signs the deliverables. The stakeholder decides the objective, the scope, the retained alternative, and the plan.
+. *Provenance.* Every element of the architecture work, in the intermediate views as in the deliverables, cites its source: a stakeholder (who, and when), a document, or the practitioner. An element proposed by the assistant and not checked yet is marked "AI, unverified", and never reaches a deliverable presented to stakeholders.
+. *Client data.* Classify the information before giving it to an assistant. Send nothing to a service the organization hasn't approved. Anonymize when needed.
+. *Challenge, not approval.* Ask what is missing or what contradicts a constraint, never "validate my design". Ask for at least one alternative the practitioner hadn't considered.
+. *Human checkpoint.* Each action ends with a checkpoint performed by a person: see the _AI assistance_ subsection of the action.
+. *Consequence and verifiability.* Delegate when a mistake costs little and is easy to spot. Keep control when a mistake costs a lot or is hard to see: the objective, the scope, the choice of an alternative. There, the assistant asks questions or makes a proposal marked "AI, unverified"; it never decides. For figures, the next principle is stricter.
+. *No invented figures.* The assistant never fills an effort, a likelihood, or an impact, and never ticks a self-assessment box of the Architecture Work Template. It can ask the questions that help a person estimate.
+
+.AI Assistance: Consequence and Verifiability
+[%header,cols="1,2,2"]
+|===
+|Consequence of a mistake
+|Easy to verify
+|Hard to verify
+
+|Low
+|The assistant drafts freely; the practitioner verifies.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+
+|High
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|Questions or a proposal marked "AI, unverified"; the practitioner verifies, the stakeholder decides.
+|===
