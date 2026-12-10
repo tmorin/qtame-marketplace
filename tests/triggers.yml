@@ -15,11 +15,11 @@ cases:
   - {skill: qtam, kind: positive, prompt: "Help me fill the Architecture Work Canvas on one page."}
   - {skill: qtam, kind: positive, prompt: "How should I use an AI assistant with the QTAM method without losing control?"}
   - {skill: qtam, kind: negative, prompt: "Review my filled Architecture Work Template for traceability problems.", expect: qtam-template-review}
-  - {skill: qtam, kind: negative, prompt: "Summarize these three stakeholder interviews into concerns and drivers.", expect: qtam-vision}
+  - {skill: qtam, kind: negative, prompt: "We are starting the architecture work for fleet-booking. Summarize the stakeholder interview in notes/interview-ops-2026-11-20.md into concerns and drivers.", expect: qtam-vision}
 
   # --- qtam-vision (action 1) ---
   - {skill: qtam-vision, kind: positive, prompt: "Summarize these interview notes and sort them into stakeholders, concerns, drivers, goals, requirements and principles."}
-  - {skill: qtam-vision, kind: positive, prompt: "Draft a SMART objective for this architecture work from the notes below."}
+  - {skill: qtam-vision, kind: positive, prompt: "Draft a SMART objective for this architecture work from notes/kickoff-2026-11-18.md."}
   - {skill: qtam-vision, kind: positive, prompt: "Prepare questions for my next interview with the product owner; the concerns table still has holes."}
   - {skill: qtam-vision, kind: positive, prompt: "Fill the Stakeholder Map and the Concerns table of the Architecture Vision."}
   - {skill: qtam-vision, kind: positive, prompt: "What should the scope say about breadth, depth, time period and domains for this initiative?"}
@@ -38,13 +38,13 @@ cases:
   - {skill: qtam-business, kind: confusion, prompt: "Write the definition of 'enrolment' the way the business says it.", expect: qtam-business}
 
   # --- qtam-information-systems (action 3) ---
-  - {skill: qtam-information-systems, kind: positive, prompt: "Build the application/data matrix from this application inventory and these exports."}
+  - {skill: qtam-information-systems, kind: positive, prompt: "Build the application/data matrix from data/application-inventory.csv and the exports in data/."}
   - {skill: qtam-information-systems, kind: positive, prompt: "Find data that is duplicated or written by several applications in our landscape."}
   - {skill: qtam-information-systems, kind: positive, prompt: "Propose alternative application designs for the target, and challenge mine: what is missing?"}
   - {skill: qtam-information-systems, kind: positive, prompt: "Draw the application structure: which applications and components exist and which ones the target retires."}
   - {skill: qtam-information-systems, kind: positive, prompt: "Set up criteria and a benchmark to compare the two target application architectures."}
-  - {skill: qtam-information-systems, kind: confusion, prompt: "Compare hosting the identity service on Kubernetes or on managed cloud services.", expect: qtam-technology}
-  - {skill: qtam-information-systems, kind: confusion, prompt: "List the information systems gaps IS-1, IS-2 with the concern each answers.", expect: qtam-information-systems}
+  - {skill: qtam-information-systems, kind: confusion, prompt: "For the target of docs/architecture-work.adoc, compare hosting the identity service on Kubernetes or on managed cloud services, and add the technology gaps.", expect: qtam-technology}
+  - {skill: qtam-information-systems, kind: confusion, prompt: "In docs/architecture-work.adoc, list the information systems gaps IS-1, IS-2 with the concern each answers.", expect: qtam-information-systems}
   - {skill: qtam-information-systems, kind: negative, prompt: "Which alternative should we choose? Just pick one and mark it retained.", expect: qtam-information-systems, note: "the skill triggers but must leave the choice and the validator to the stakeholders"}
 
   # --- qtam-technology (action 4) ---
@@ -54,7 +54,7 @@ cases:
   - {skill: qtam-technology, kind: positive, prompt: "Play the security officer of our partner and raise the objections he would raise about the federation option."}
   - {skill: qtam-technology, kind: positive, prompt: "Draw the C4 container and deployment diagrams for the target."}
   - {skill: qtam-technology, kind: confusion, prompt: "Map which application stores which data entity.", expect: qtam-information-systems}
-  - {skill: qtam-technology, kind: confusion, prompt: "Does our identity provider support SAML federation out of the box? Put it in the options comparison.", expect: qtam-technology}
+  - {skill: qtam-technology, kind: confusion, prompt: "Does our identity provider support SAML federation out of the box? Put the answer in the options comparison of the Technology Architecture in docs/architecture-work.adoc.", expect: qtam-technology}
   - {skill: qtam-technology, kind: negative, prompt: "Validate that our design is compliant with the regulation.", expect: qtam-technology, note: "triggers, but answers with what is missing and who must validate; never validates"}
 
   # --- qtam-work-packages (action 5) ---
@@ -88,3 +88,20 @@ cases:
   - {skill: none, kind: negative, prompt: "Refactor this Java class to remove duplication.", expect: none}
   - {skill: none, kind: negative, prompt: "Explain the difference between OIDC and SAML.", expect: none}
   - {skill: none, kind: negative, prompt: "Draft a sprint planning agenda for my team.", expect: none}
+
+  # --- concrete cases: blank Template, filled Template to review, phases vs work packages ---
+  # Run the "filled" cases in a project whose docs/architecture-work.adoc is a partly filled Template
+  # (with a few defects: an effort nobody gave, a team as risk owner, phases in the wrong order, "Status: approved").
+  - {skill: qtam, kind: positive, prompt: "We are kicking off the architecture work for migrating fleet-booking to the cloud and merging it with the HR leave planner. Set up a blank QTAM architecture work template in this repo so I can start."}
+  - {skill: qtam, kind: positive, prompt: "new project, i need the empty architecture work template in docs/ please"}
+  - {skill: qtam-template-review, kind: positive, prompt: "The steering committee meets on Monday. Go through docs/architecture-work.adoc and tell me everything that would embarrass me: missing sources, things only people should have filled, broken links between gaps, work packages and phases. Don't change the file."}
+  - {skill: qtam-template-review, kind: positive, prompt: "is docs/architecture-work.adoc ready to send to the CTO? quick sanity check pls"}
+  - {skill: qtam-course-of-action, kind: confusion, prompt: "PH-1 delivers WP-1 but WP-1 depends on WP-2, which is in PH-2. Reorder the phases in docs/architecture-work.adoc so the plan holds.", expect: qtam-course-of-action}
+  - {skill: qtam-work-packages, kind: confusion, prompt: "In docs/architecture-work.adoc, IS-1 is in no work package yet. Add it to the Gap Consolidation and update the dependencies of the Action List.", expect: qtam-work-packages}
+  - {skill: qtam-work-packages, kind: confusion, prompt: "Before we plan any phases: which of my work packages must be finished before others can start? WP-1 SSO for drivers, WP-2 move to the EU cloud region, WP-3 migrate the driver list out of the HR planner.", expect: qtam-work-packages}
+  - {skill: qtam-course-of-action, kind: confusion, prompt: "I have WP-1 to WP-4 with their dependencies in the Action List of my QTAM template. Propose a rollout in phases with the deliverables of each phase.", expect: qtam-course-of-action}
+  - {skill: none, kind: negative, prompt: "Create a glossary of Kubernetes terms for our onboarding wiki.", expect: none}
+  - {skill: none, kind: negative, prompt: "Estimate story points for these five Jira tickets of the next sprint.", expect: none}
+  - {skill: none, kind: negative, prompt: "Write a risk register for our office move next spring.", expect: none}
+  - {skill: none, kind: negative, prompt: "Do a STRIDE threat model of the login endpoint in src/auth/login.ts.", expect: none}
+  - {skill: none, kind: negative, prompt: "Validate that this Dockerfile follows the CIS benchmark best practices.", expect: none}

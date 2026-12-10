@@ -4,7 +4,7 @@ Read-only. Each check gives what to look for and the default severity: **B** blo
 
 ## 1. Document
 
-- (F) The title still reads "Architecture Work Template" instead of the name of the initiative, or the revision and date are still the template's own (0.4, 2026-12-09).
+- (F) The title still reads "Architecture Work Template" instead of the name of the initiative, or the revision and date are still the template's own.
 - (R) The template revision note ("Remove this note when the template is used") is still present.
 - (R) `#...#` placeholders remain in a section the Change Log says is done.
 - (R) A mandatory section is empty: Stakeholders and Scope are mandatory; sections marked `#optional#` may be skipped.

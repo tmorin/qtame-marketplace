@@ -1,6 +1,6 @@
 ---
 name: qtam-technology
-description: QTAM action 4, the Technology Architecture section of the Architecture Work Template. Use when the user wants to describe the platforms the applications run on (servers, networks, databases, middleware, hosting, cloud), draw a C4 container or deployment diagram or the optional Physical viewpoint for equipment; analyze a codebase to see what the change touches; run a first threat-modeling pass (STRIDE, DREAD) for a specialist to review; compare technology options with criteria; play a security officer to anticipate objections; or list technology gaps (TA-1...). Every technical statement cites a source or stays unverified; validating a security or compliance constraint stays human. Not for mapping applications to data entities or application alternatives (qtam-information-systems), nor business vocabulary (qtam-business).
+description: QTAM action 4, the Technology Architecture of the Architecture Work Template. Use when the user describes the platforms the applications run on (servers, networks, databases, hosting, cloud), draws a C4 container or deployment diagram, analyzes a codebase to see what a change touches, runs a first threat-modeling pass (STRIDE) on the data flows of the architecture work, checks whether a product supports a feature or compares technology options, plays a security officer, asks to validate security or compliance, or lists technology gaps (TA-). Not for applications and data entities (qtam-information-systems), nor business vocabulary (qtam-business).
 license: CC-BY-NC-4.0
 metadata:
   qtam-method-revision: "0.3"
@@ -9,42 +9,19 @@ metadata:
 
 # QTAM action 4: Technology Architecture
 
-Goal of the action: understand how technology and infrastructure must evolve, and confirm that these changes support the rest of the architecture and matter to the stakeholders.
+Aim: understand how technology and infrastructure must evolve to support the rest of the architecture.
 
-First read [references/conventions.md](references/conventions.md). The rule: the assistant proposes, the practitioner verifies, the stakeholder decides.
+Read [references/conventions.md](references/conventions.md) first. The columns are in [references/template-section.adoc](references/template-section.adoc), the method text in [references/method-action.adoc](references/method-action.adoc). Work from infrastructure descriptions, configuration, deployment files, the relevant code, and the concerns, business gaps, and alternatives already in the user's Template.
 
-## Inputs to ask for
+1. **Technology view**: the platforms and what the target adds, changes, or removes. A C4 container diagram fits; a deployment or physical view only when the work involves equipment.
+2. **Codebase analysis** (optional): what the change touches, citing the file or module for each statement.
+3. **Threat modeling** (optional): a first STRIDE pass on a data flow, every finding marked `AI, unverified` for a security specialist to review.
+4. **Options**: compare them against criteria from the requirements and principles. "Supported out of the box" is a claim: cite the documentation, test, or configuration, or mark it with the check to run. An alternative spanning both domains keeps its Information Systems name.
+5. **Play a stakeholder** on request: the objections a security or operations stakeholder might raise, as questions.
+6. **Gaps**: `TA-` lines, each pointing to a concern or a business gap.
 
-- Infrastructure descriptions, configuration, deployment files, the codebase or its relevant part (classify client data and code; use an approved service; anonymize when needed).
-- The user's Template: Concerns (C-), business gaps (BA-), and the retained or open alternatives of the Information Systems Architecture.
+Checkpoint: every technical statement has a source, a specialist reviews the security findings, and each security or compliance constraint is validated by its owner. The usual failure is a plausible, unsourced statement deciding the comparison: if "the existing service already supports it" is wrong, the cheapest option was cheap only on paper.
 
-## Steps
+Next: qtam-work-packages.
 
-1. **Technology view**: the platforms, what the target adds, changes, or removes. A C4 container diagram fits here. Use the Physical viewpoint or a C4 deployment diagram only when the work involves equipment.
-2. **Codebase analysis** (optional): what the change touches in the code. Cite the file, module, or version for every statement.
-3. **Threat modeling** (optional): a first STRIDE pass on a data flow; DREAD only as a rough aid, it is subjective. Mark every finding `AI, unverified`: a specialist reviews the security findings.
-4. **Options**: compare technology options against criteria taken from the requirements and principles. "Supported out of the box" is a claim: give its source (versioned documentation, a test, a configuration) or mark it `AI, unverified` with the check to run. Leave the Weight column, Retained Alternative, Validated By, and Date to the stakeholders. An alternative that spans both domains keeps the name used in the Information Systems Architecture.
-5. **Play a stakeholder** on request: raise the objections a security or operations stakeholder might raise, to prepare a meeting. These are questions, not their answers.
-6. **Gap Analysis**: one line per gap, `TA-1` onwards, with the alternative if any, and the concern or business gap it answers.
-
-## Checkpoint (human)
-
-- Each technical statement cites its source.
-- A specialist reviews the security findings; the review is a line of the Change Log.
-- A security or compliance constraint is validated by the person who owns it.
-
-## Typical mistake to catch
-
-A plausible statement with no source decides the comparison: if "the existing service already supports it" is wrong, the cheapest option was cheap only on paper.
-
-## Next
-
-Turn the gaps into work packages: qtam-work-packages.
-
-## References
-
-- [references/conventions.md](references/conventions.md): rules shared by all QTAM skills.
-- [references/method-action.adoc](references/method-action.adoc): the method text for this action and the AI Assistance rules.
-- [references/template-section.adoc](references/template-section.adoc): the Template conventions and the Technology Architecture section.
-
-Method and Template by Thibault Morin, licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).
+Method and Template by Thibault Morin, CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).
