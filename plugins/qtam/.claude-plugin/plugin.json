@@ -7,5 +7,13 @@
     "name": "Thibault Morin"
   },
   "license": "CC-BY-NC-4.0",
-  "keywords": ["architecture", "technical-architecture", "solution-architecture", "togaf", "archimate", "c4-model", "architecture-work-template"]
+  "keywords": [
+    "architecture",
+    "technical-architecture",
+    "solution-architecture",
+    "togaf",
+    "archimate",
+    "c4-model",
+    "architecture-work-template"
+  ]
 }

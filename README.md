@@ -33,7 +33,7 @@ The skills do not call each other. You move from one action to the next yourself
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/qtame-marketplace
+/plugin marketplace add tmorin/qtame-marketplace
 /plugin install qtam@qtame-marketplace
 ```
 
