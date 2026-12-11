@@ -95,6 +95,19 @@ def header(src, what):
             f"// Copied by scripts/vendor.py: do not edit here, edit the source and copy again.\n\n")
 
 
+def with_contents(text, threshold=300):
+    """Prefix a long copy with its headings and line numbers, so a reader can jump to one section."""
+    lines = text.splitlines()
+    if len(lines) <= threshold:
+        return text
+    heads = [(i, m.group(1), m.group(2)) for i, line in enumerate(lines)
+             if (m := re.match(r"^(={2,3}) (.+)$", line))]
+    offset = len(heads) + 2  # the comment block added above the text
+    toc = ["// Contents (line numbers in this file):"]
+    toc += [f"// {i + 1 + offset:>4}  {'  ' * (len(marks) - 2)}{head}" for i, marks, head in heads]
+    return "\n".join(toc) + "\n\n" + text
+
+
 def plan():
     names = load_names()
     skills = ROOT / "plugins" / names["PLUGIN_NAME"] / "skills"
@@ -109,10 +122,10 @@ def plan():
     out = {}
     for skill in ["qtam", *ACTIONS, "qtam-template-review"]:
         out[skills / skill / "references" / "conventions.md"] = conventions
-    out[skills / "qtam" / "references" / "method.adoc"] = method
+    out[skills / "qtam" / "references" / "method.adoc"] = with_contents(method)
     out[skills / "qtam" / "references" / "canvas.md"] = canvas
     out[skills / "qtam" / "assets" / "architecture-work-template.adoc"] = template
-    out[skills / "qtam-template-review" / "references" / "template.adoc"] = template
+    out[skills / "qtam-template-review" / "references" / "template.adoc"] = with_contents(template)
     for skill, (m_head, t_head) in ACTIONS.items():
         out[skills / skill / "references" / "method-action.adoc"] = (
             header(method, "Excerpt (one action and the AI Assistance section)")

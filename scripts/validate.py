@@ -132,6 +132,8 @@ def parse_frontmatter(path):
             continue
         indent, key, value = m.groups()
         value = value.strip()
+        if ": " in value and value[:1] not in ("\"", "'"):
+            err(f"{rel(path)}: unquoted ': ' in '{key}' breaks strict YAML")
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
         if indent and parent:

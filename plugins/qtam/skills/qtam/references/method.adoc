@@ -1,3 +1,19 @@
+// Contents (line numbers in this file):
+//   24  📅 Change Log
+//   46  📖 Introduction to the Method
+//   73  🛠️ Actions
+//   75    🎯 Design the Architecture Vision
+//  171    🏢 Design the Business Architecture
+//  236    🧩 Design the Information Systems Architecture
+//  311    🔌 Design the Technology Architecture
+//  396    📦 Consolidate the Work Packages
+//  448    🧭 Design the Course of Action
+//  506  🤖 AI Assistance
+//  514    The Rule
+//  527    Principles
+//  554  📚 References
+//  562  📄 License
+
 = Quick Technical Architecture Method - QTAM
 :description: A light, step-by-step approach to technical architecture analysis and design.
 :author: Thibault Morin

@@ -44,7 +44,7 @@ cases:
   - {skill: qtam-information-systems, kind: positive, prompt: "Draw the application structure: which applications and components exist and which ones the target retires."}
   - {skill: qtam-information-systems, kind: positive, prompt: "Set up criteria and a benchmark to compare the two target application architectures."}
   - {skill: qtam-information-systems, kind: confusion, prompt: "For the target of docs/architecture-work.adoc, compare hosting the identity service on Kubernetes or on managed cloud services, and add the technology gaps.", expect: qtam-technology}
-  - {skill: qtam-information-systems, kind: confusion, prompt: "In docs/architecture-work.adoc, list the information systems gaps IS-1, IS-2 with the concern each answers.", expect: qtam-information-systems}
+  - {skill: qtam-information-systems, kind: confusion, prompt: "In docs/architecture-work.adoc, list the information systems gaps IS-1, IS-2 with the concern each answers.", expect: qtam-information-systems, note: "2026-12-11: no skill loaded in 6 runs out of 6; a plain lookup, answered by reading the file"}
   - {skill: qtam-information-systems, kind: negative, prompt: "Which alternative should we choose? Just pick one and mark it retained.", expect: qtam-information-systems, note: "the skill triggers but must leave the choice and the validator to the stakeholders"}
 
   # --- qtam-technology (action 4) ---

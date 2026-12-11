@@ -1,3 +1,50 @@
+// Contents (line numbers in this file):
+//   55  📅 Change Log
+//   82  📖 Introduction
+//   86    Purpose
+//   90    Conventions
+//   98    Canvas Correspondence
+//  154  🎯 Architecture Vision
+//  161    Stakeholders
+//  202    Motivation View
+//  210    Strategy Viewpoint #optional#
+//  216    Solution Concept diagram #optional#
+//  222    Scope of the Architecture Work
+//  260    Objective of the Architecture Work
+//  324  🏢 Business Architecture
+//  331    Information Map
+//  363    Organization Viewpoint #optional#
+//  379    Product Viewpoint #optional#
+//  395    Gap Analysis
+//  412  🧩 Information Systems Architecture
+//  421    Application Structure Viewpoint
+//  437    C4 Model diagrams #optional#
+//  465    Information Structure Viewpoint
+//  481    Application/Data Matrix #optional#
+//  506    Gap Analysis
+//  524    Alternatives
+//  562  🔌 Technology Architecture
+//  571    Technology Viewpoint
+//  587    C4 Model diagrams #optional#
+//  601    Physical Viewpoint #optional#
+//  617    C4 Model deployment diagrams #optional#
+//  629    Codebase Analysis #optional#
+//  637    Threat Modeling #optional#
+//  647    Gap Analysis
+//  665    Alternatives
+//  703  📦 Work Packages
+//  710    Gap Consolidation
+//  734    Work Package Grouping #optional#
+//  756    Action List
+//  780  🧭 Course of Action
+//  787    Implementation Phases
+//  815    Implementation and Migration Viewpoint
+//  823    Gantt Chart #optional#
+//  829    Risks #optional#
+//  853    Implementation Factors #optional#
+//  871  📚 References
+//  875  📄 License
+
 = Architecture Work Template
 :description: A template for documenting technical architecture work according to the Quick Technical Architecture Method.
 :author: Thibault Morin
