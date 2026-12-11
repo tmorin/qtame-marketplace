@@ -1,7 +1,7 @@
 {
   "name": "qtam",
   "displayName": "QTAM",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Quick Technical Architecture Method: an entry skill, one skill per action, and a read-only review of the filled Architecture Work Template. The assistant proposes, the practitioner verifies, the stakeholder decides.",
   "author": {
     "name": "Thibault Morin"
